@@ -685,6 +685,10 @@ body {
   margin-bottom: 0.625rem;
 }
 
+.about-intro-text + .about-intro-text {
+  margin-top: 0.75rem;
+}
+
 .about-section,
 .about-contact {
   margin-top: var(--about-section-space);
