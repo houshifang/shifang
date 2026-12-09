@@ -18,11 +18,13 @@
   <title>关于 — 仕方</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/style.css?v=27824419">
+  <link rel="stylesheet" href="./css/about-token-fire.css">
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
   <script src="./js/shared/page-reveal.js" defer></script>
   <script src="./js/pages/about.js?v=944d4ca2" defer></script>
   <script src="./js/pages/about-cover-ripple.js" defer></script>
+  <script type="module" src="./js/pages/about-token-fire.js"></script>
 </head>
 <body class="notes-page about-page">
   <div class="container">
@@ -232,7 +234,7 @@
           </article>
         </div>
 
-        <section class="about-token-card" aria-labelledby="about-token-title">
+        <section class="about-token-card" id="token-activity" aria-labelledby="about-token-title">
           <header class="about-token-header">
             <h3 id="about-token-title">ChatGPT Token 活动</h3>
             <a class="about-timeline-link about-token-link" href="https://chatgpt.com/u/fangaaa" target="_blank" rel="noopener noreferrer">
@@ -248,30 +250,32 @@
             <div><dt>Token 用量峰值</dt><dd>5869.9 万</dd></div>
             <div><dt>最长任务用时</dt><dd>1 小时 1 分</dd></div>
             <div><dt>最长连续天数</dt><dd>20 天</dd></div>
-            <div><dt>当前连续天数</dt><dd>1 天</dd></div>
+            <div><dt>当前连续天数</dt><dd>10 天</dd></div>
           </dl>
           <figure class="about-token-activity">
             <figcaption>
               <span>周度活动趋势</span>
-              <span>截图快照 · <time datetime="2026-12-09">2026.12.09</time></span>
             </figcaption>
-            <div class="about-token-chart" role="img" aria-label="截图中的周度活动相对强度，8 月和 11 月附近各有一周达到图中最高档">
-              <span></span> <span></span> <span></span> <span></span>
-              <span></span> <span></span> <span></span> <span></span>
-              <span></span> <span></span> <span></span> <span style="--week-level: 1"></span>
-              <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 1"></span>
-              <span></span> <span></span> <span></span> <span></span>
-              <span style="--week-level: 1"></span> <span style="--week-level: 3"></span> <span style="--week-level: 1"></span> <span style="--week-level: 5"></span>
-              <span style="--week-level: 1"></span> <span style="--week-level: 5"></span> <span style="--week-level: 4"></span> <span style="--week-level: 3"></span>
-              <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 2"></span> <span style="--week-level: 7"></span>
-              <span style="--week-level: 5"></span> <span style="--week-level: 4"></span> <span style="--week-level: 2"></span> <span style="--week-level: 4"></span>
-              <span style="--week-level: 4"></span> <span style="--week-level: 5"></span> <span style="--week-level: 5"></span> <span style="--week-level: 3"></span>
-              <span style="--week-level: 4"></span> <span></span> <span style="--week-level: 2"></span> <span style="--week-level: 1"></span>
-              <span style="--week-level: 1"></span> <span style="--week-level: 7"></span> <span style="--week-level: 5"></span> <span style="--week-level: 4"></span>
-              <span></span> <span></span> <span></span> <span style="--week-level: 1"></span>
-            </div>
-            <div class="about-token-months" aria-hidden="true">
-              <span>1 月</span><span>4 月</span><span>7 月</span><span>10 月</span><span>12 月</span>
+            <div class="about-token-fire-zone">
+              <div class="about-token-chart" role="img" aria-label="截图中的周度活动相对强度，8 月和 11 月附近各有一周达到图中最高档">
+                <span></span> <span></span> <span></span> <span></span>
+                <span></span> <span></span> <span></span> <span></span>
+                <span></span> <span></span> <span></span> <span style="--week-level: 1"></span>
+                <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 1"></span>
+                <span></span> <span></span> <span></span> <span></span>
+                <span style="--week-level: 1"></span> <span style="--week-level: 3"></span> <span style="--week-level: 1"></span> <span style="--week-level: 5"></span>
+                <span style="--week-level: 1"></span> <span style="--week-level: 5"></span> <span style="--week-level: 4"></span> <span style="--week-level: 3"></span>
+                <span style="--week-level: 1"></span> <span style="--week-level: 1"></span> <span style="--week-level: 2"></span> <span style="--week-level: 7"></span>
+                <span style="--week-level: 5"></span> <span style="--week-level: 4"></span> <span style="--week-level: 2"></span> <span style="--week-level: 4"></span>
+                <span style="--week-level: 4"></span> <span style="--week-level: 5"></span> <span style="--week-level: 5"></span> <span style="--week-level: 3"></span>
+                <span style="--week-level: 4"></span> <span></span> <span style="--week-level: 2"></span> <span style="--week-level: 1"></span>
+                <span style="--week-level: 1"></span> <span style="--week-level: 7"></span> <span style="--week-level: 5"></span> <span style="--week-level: 4"></span>
+                <span></span> <span></span> <span></span> <span style="--week-level: 1"></span>
+              </div>
+              <div class="about-token-months" aria-hidden="true">
+                <span>1 月</span><span>4 月</span><span>7 月</span><span>10 月</span><span>12 月</span>
+              </div>
+              <div class="about-token-fire-cover" aria-hidden="true" hidden></div>
             </div>
           </figure>
         </section>
