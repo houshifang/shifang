@@ -1,6 +1,6 @@
-import { createRenderer } from '../vendor/firecards/renderer.js';
-import { createCombustion } from '../vendor/firecards/combustion.js';
-import { ONETIME } from '../vendor/firecards/onetime-settings.js';
+import { createRenderer } from '../vendor/firecards/renderer.js?v=715c92e5';
+import { createCombustion } from '../vendor/firecards/combustion.js?v=a20676b4';
+import { ONETIME } from '../vendor/firecards/onetime-settings.js?v=d8ec04a6';
 
 const asset = (name) => new URL(`../../assets/firecards/${name}.webp`, import.meta.url);
 const materialFiles = {
@@ -285,6 +285,7 @@ export async function createTokenFire(zone, cover, onEnd) {
     const debris = { view, light: 0, pal: palette, mat: simulation.read.tex, card: common.uCard, look: pieces() };
     renderer.render({
       canvasW: canvas.width, canvasH: canvas.height, view, overlay: true, pageSRGB,
+      smokeTexture: fire.smokeTexture,
       fireScale: performanceSettings.fireScale, bloomLevels: performanceSettings.bloomLevels,
       firelight: glow.firelight,
       common,

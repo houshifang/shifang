@@ -6,7 +6,7 @@ import { COMMON, QUAD_VERTEX, FULL_VERTEX } from './glsl.js';
 import { DOWN_BOX, GAUSS, KAWASE_DOWN, KAWASE_UP } from './blurShaders.js';
 import { SIM } from './simShader.js';
 import { FIRE } from './fireShader.js';
-import { COMPOSITE, FINISH } from './compositeShader.js';
+import { COMPOSITE, FINISH } from './compositeShader.js?v=78c386a6';
 
 export function createRenderer(gl) {
   const floatOK = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float');
@@ -364,6 +364,7 @@ export function createRenderer(gl) {
       use(P.finish);
       set({
         uScene: { tex: scene.tex }, uFire: { tex: fire.tex }, uFireSize: [fire.w, fire.h], uBloom: { tex: bloom.tex }, uBloomSize: [bloom.w, bloom.h],
+        uSmoke: { tex: f.smokeTexture ?? f.blank }, uView: f.view,
         uOverlay: f.overlay ? 1 : 0, uPageSRGB: f.pageSRGB,
         uFirelight: f.firelight ?? 0, uBloomAmt: f.compU.uBloomAmt, uBloomNorm: 1 / levels, uSharpUp: f.compU.uSharpUp, uLight: f.common.uLight, uTime: f.common.uTime, uPal: f.common.uPal,
       });

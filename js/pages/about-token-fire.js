@@ -32,7 +32,7 @@ if ('IntersectionObserver' in window) {
     if (!burn) {
       loading = true;
       try {
-        const { createTokenFire } = await import('./about-token-fire-effect.js?v=498aa693');
+        const { createTokenFire } = await import('./about-token-fire-effect.js?v=93dfd8c2');
         if (finished || reducedMotion.matches) return;
         const effect = await createTokenFire(zone, cover, finish);
         if (finished || reducedMotion.matches) {

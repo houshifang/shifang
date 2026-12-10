@@ -391,6 +391,8 @@ uniform sampler2D uScene;
 uniform sampler2D uFire;
 uniform vec2 uFireSize;
 uniform sampler2D uBloom;
+uniform sampler2D uSmoke;
+uniform vec2 uView;
 uniform vec2 uBloomSize;
 uniform float uBloomAmt;
 uniform float uBloomNorm;
@@ -405,6 +407,26 @@ void main() {
   vec3 col = scene.rgb;
   vec4 F = uSharpUp > 0.5 ? textureBicubic(uFire, vUv, uFireSize) : texture(uFire, vUv);
   vec4 B = (uSharpUp > 0.5 ? textureBicubic(uBloom, vUv, uBloomSize) : texture(uBloom, vUv)) * uBloomNorm;
+  // Composite soot behind the fire. The broader filter keeps smoke from repeating
+  // the same silhouette as the flame, even though both travel with the same air.
+  vec2 spread = vec2(16.0, 9.0) / uView;
+  float soot = texture(uSmoke, vUv).b * 0.36;
+  soot += 0.16 * (texture(uSmoke, vUv + spread * vec2(1.0, 0.6)).b +
+    texture(uSmoke, vUv + spread * vec2(-1.0, 0.6)).b +
+    texture(uSmoke, vUv + spread * vec2(0.6, -1.0)).b +
+    texture(uSmoke, vUv + spread * vec2(-0.6, -1.0)).b);
+  float smoke = 0.0;
+  if (soot > 0.001) {
+    vec2 plume = vUv * uView * 0.021 - vec2(0.0, uTime * 0.76);
+    float billows = smoothstep(0.22, 0.79, fbm3(plume) * 0.5 + 0.5);
+    float density = mix(0.28, 1.35, billows) * (0.78 + 0.22 * snoise(plume * 2.7));
+    float edge = smoothstep(0.04, 0.47, 1.0 - vUv.y);
+    edge *= smoothstep(0.0, 0.035, min(vUv.x, 1.0 - vUv.x));
+    smoke = (1.0 - exp(-soot * density * 4.0)) * 0.40 * edge;
+    float warm = smoothstep(0.02, 0.45, maxc(B.rgb));
+    vec3 tint = mix(vec3(0.092, 0.085, 0.079), vec3(0.18, 0.112, 0.071), warm);
+    col = mix(col, tint, smoke);
+  }
   // the fire lights whatever's near it: the page, the other panels
   col += col * B.rgb * uFirelight;
   if (uLight > 0.5) {
@@ -424,7 +446,8 @@ void main() {
     // show through wherever the paper is gone. The browser expects premultiplied RGB.
     vec3 brighten = (col - uPageSRGB) / (1.0 - uPageSRGB);
     vec3 darken = (uPageSRGB - col) / uPageSRGB;
-    float alpha = clamp(max(scene.a, max(maxc(brighten), maxc(darken))), 0.0, 1.0);
+    float coverage = smoke + (1.0 - smoke) * scene.a;
+    float alpha = clamp(max(coverage, max(maxc(brighten), maxc(darken))), 0.0, 1.0);
     o = vec4(clamp(col - (1.0 - alpha) * uPageSRGB, 0.0, alpha), alpha);
     return;
   }

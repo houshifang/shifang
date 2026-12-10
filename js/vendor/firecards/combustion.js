@@ -2,7 +2,7 @@
 //
 //   velocity   stable-fluids solver: advection, buoyancy, vorticity confinement,
 //              turbulence, expansion where gas burns, a Jacobi pressure projection
-//   gas        r temperature · g unburnt fuel · a burn rate. Advected with a sharp
+//   gas        r temperature · g unburnt fuel · b soot · a burn rate. Advected with a sharp
 //              Catmull-Rom filter, so the flames keep their detail
 //   material   the card itself (the per-card sim): r surface heat · g how hot the paper
 //              edge is · b how far alight the edge is · a scorch
@@ -339,7 +339,7 @@ void main() {
   vec2 tx = 1.0 / uSize;
   vec4 near = texture(uPrev, back + tx * vec2(1.5, 1.5)) + texture(uPrev, back + tx * vec2(-1.5, 1.5))
             + texture(uPrev, back + tx * vec2(1.5, -1.5)) + texture(uPrev, back + tx * vec2(-1.5, -1.5));
-  if (near.r + near.g < 1e-3 && band <= 0.01) { o = vec4(0.0); return; }
+  if (near.r + near.g + near.b < 1e-3 && band <= 0.01) { o = vec4(0.0); return; }
 
   vec4 s = sharp(uPrev, back);
   // heat and fuel diffuse into the air, so flames are soft volumes, not ribbons
@@ -364,10 +364,9 @@ void main() {
     alight *= clamp(abs(texture(uMat, cuv).b) / max(abs(state), 1e-3), 0.0, 1.0);
 #endif
     float w = n.y > 0.0 ? mix(uEdges.y, uEdges.x, n.y) : mix(uEdges.y, uEdges.z, -n.y);
-    // (the patches run down the edge, against the rising gas, so gas picks up separate
-    // puffs of fuel: tongues, not one long sheet)
-    float patchy = fbm3(vec2(px.x, px.y) * 0.03 + vec2(uSeed, -uTime * 2.4)) * 0.5 + 0.5;
-    patchy = mix(1.0, smoothstep(0.2, 0.75, patchy) * 1.6, uEdges.w);
+    // Broad pockets of fuel leave gaps along the edge as the tongues rise.
+    float patchy = snoise(px * vec2(0.016, 0.022) + vec2(uSeed, -uTime * 1.65)) * 0.5 + 0.5;
+    patchy = mix(1.0, smoothstep(0.34, 0.8, patchy) * 1.65, uEdges.w);
     // and it waxes and wanes along the edge over seconds, as a real burn does
     float surge = 1.0 + uLife.w * fbm3(vec2(px.x, px.y) * 0.007 + vec2(uSeed * 3.0, uTime * 0.16));
     // a draught brings oxygen: the burning edge comes up, and gives off more
@@ -401,7 +400,10 @@ void main() {
   T = max(T - uDt * (uCool.x * T + uCool.y * T2 * T2), 0.0);
 
   vec2 e = smoothstep(vec2(0.0), vec2(0.04), vUv) * smoothstep(vec2(0.0), vec2(0.04), 1.0 - vUv);
-  o = vec4(T * e.x * e.y, fuel * e.x * e.y, 0.0, burn);
+  // Soot shares the upward airflow, but spreads faster and outlasts the hot gas.
+  float soot = mix(s.b, around.b, 1.0 - exp(-uDt * 22.0)) * exp(-uDt * 2.25);
+  soot += burn * uDt * 0.56;
+  o = vec4(vec3(T, fuel, soot) * e.x * e.y, burn);
 }`;
 
 // The card: its surface heat, and its paper edge catching fire.
@@ -1034,6 +1036,8 @@ uniform vec2 uGasSize;
 uniform vec4 uDom;
 uniform vec2 uView;
 uniform float uLight;
+uniform float uSeed;
+uniform float uTime;
 uniform vec4 uFlameB;      // intensity, core, temperature, glow point
 #ifdef CHARRED
 ${RECTS}
@@ -1052,6 +1056,11 @@ void main() {
   vec2 g = vec2((px.x - uDom.x) / uDom.z, 1.0 - (px.y - uDom.y) / uDom.w);
   if (g.x <= 0.0 || g.x >= 1.0 || g.y <= 0.0 || g.y >= 1.0) { o = vec4(0.0); return; }
   float T = textureBicubic(uGas, g, uGasSize).r;
+  if (T > uFlameB.w * 0.5) {
+    // A little waviness at the rim of each tongue without splitting its core.
+    vec2 rim = px * vec2(0.044, 0.025) + vec2(uSeed, uTime * 1.9);
+    T += snoise(rim) * 0.083 * (1.0 - smoothstep(0.62, 0.96, T));
+  }
   vec3 E = emission(T) * uFlameB.x;
 #ifdef CHARRED
   // the glowing edge lights the air round it too
@@ -1122,9 +1131,11 @@ void main() {
     vec2 g = vec2((pos.x - uDom.x) / uDom.z, 1.0 - (pos.y - uDom.y) / uDom.w);
     vec2 air = g.x > 0.0 && g.x < 1.0 && g.y > 0.0 && g.y < 1.0 ? texture(uVel, g).xy : vec2(0.0);
     float wander = snoise(vec2(seed * 91.0, uTime * (0.6 + seed)));
-    // they weigh nothing: the room's air takes them straight away
+    // Fine ash rises more slowly than the brighter sparks.
     vec2 room = texture(uWind, vec2(pos.x / uView.x, 1.0 - pos.y / uView.y)).xy;
-    vec2 v = air * 0.85 + room * 1.1 + vec2(wander * uSpark.w, uDraft + uSpark.z * (0.7 + 0.6 * seed));
+    float ash = step(0.62, fract(seed * 12.37));
+    vec2 v = air * 0.85 + room * 1.1 + vec2(wander * uSpark.w,
+      uDraft * mix(1.0, 0.48, ash) + uSpark.z * mix(0.7 + 0.6 * seed, 0.18, ash));
     pos += vec2(v.x, -v.y) * uDt;
     life -= uDt / (uSpark.y * (0.4 + 0.6 * fract(seed * 13.7)));
   }
@@ -1147,7 +1158,7 @@ void main() {
   vLife = s.z;
   vSeed = s.w;
   float seed2 = fract(s.w * 5.37);
-  vRad = uLook.x * (0.6 + 0.8 * seed2);
+  vRad = uLook.x * (0.24 + 1.32 * pow(seed2, 2.0));
   // room for the halo round the dot
   float box = (vRad + 1.0 + vRad * 3.0 * min(uLook.y * 2.0, 1.0)) * 2.0;
   gl_PointSize = s.z > 0.0 ? box * uDpr : 0.0;
@@ -1168,10 +1179,18 @@ uniform float uLight;
 uniform float uOverlay;
 uniform vec3 uLook2;       // halo, twinkle, temperature
 void main() {
-  // exactly round: the distance from the point's centre, in CSS px
   float box = (vRad + 1.0 + vRad * 3.0 * min(uLook2.x * 2.0, 1.0));
-  float dist = length(gl_PointCoord - 0.5) * 2.0 * box;
+  vec2 offset = (gl_PointCoord - 0.5) * 2.0 * box;
+  float dist = length(offset);
   float aa = 0.75 / uDpr;
+  if (fract(vSeed * 12.37) >= 0.62) {
+    vec2 grain = rot2(vSeed * 53.0 + uTime * (1.0 + vSeed)) * offset;
+    float edge = max(abs(grain.x + grain.y * 0.3), abs(grain.y) * 1.8);
+    float alpha = (1.0 - smoothstep(vRad - aa, vRad + aa, edge)) * smoothstep(0.0, 0.24, vLife) * 0.6;
+    vec3 color = mix(vec3(0.36, 0.34, 0.31), vec3(0.74, 0.56, 0.38), smoothstep(0.64, 1.0, vLife));
+    o = vec4(color * alpha, alpha);
+    return;
+  }
   float core = 1.0 - smoothstep(vRad - aa, vRad + aa, dist);
   float halo = uLook2.x * exp(-dist * dist / (vRad * vRad * 3.0)) * smoothstep(box, box * 0.6, dist);
   float tw = 1.0 - uLook2.y * 0.5 * (1.0 + sin(uTime * (7.0 + vSeed * 40.0) + vSeed * 90.0));
@@ -1560,7 +1579,7 @@ export function createCombustion(gl, gfx, { charred = false, pool = 1 } = {}) {
     use(P.light);
     set({
       uGas: { tex: T.gasA.tex }, uGasSize: [T.gasA.w, T.gasA.h], uDom: [dom.x, dom.y, dom.w, dom.h],
-      uView: common.uView, uLight: common.uLight, uPal: common.uPal, uFlameB: flameB,
+      uView: common.uView, uLight: common.uLight, uPal: common.uPal, uFlameB: flameB, uSeed: common.uSeed, uTime: common.uTime,
       ...(charred && common.sim ? { uMat: { tex: common.sim.read.tex }, uCard: common.uCard, uEmberLight: common.emberLight, ...common.rects } : {}),
     });
     draw();
@@ -1576,6 +1595,9 @@ export function createCombustion(gl, gfx, { charred = false, pool = 1 } = {}) {
     drawPieces,
     drawLoose,
     drawEmbers,
+    get smokeTexture() {
+      return T.gasA.tex;
+    },
     setMaterials,
     get materials() {
       return textures;
