@@ -934,13 +934,14 @@ body {
 .about-token-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.875rem;
-  margin: 0.875rem 0;
+  gap: 1rem 0.875rem;
+  margin: 1rem 0 1.125rem;
 }
 
 .about-token-stats dd {
   color: var(--about-heading);
-  font-size: 1rem;
+  margin-top: 0.125rem;
+  font-size: 1.0625rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -955,7 +956,7 @@ body {
   grid-template-rows: 1fr;
   align-items: end;
   gap: clamp(2px, 0.35vw, 4px);
-  height: 3rem;
+  height: clamp(4.75rem, 9vw, 5.5rem);
   margin-top: 0.5rem;
 }
 

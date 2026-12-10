@@ -169,20 +169,9 @@ export async function createTokenFire(zone, cover, onEnd) {
       y >= surface.y && y <= surface.y + surface.h;
   }
 
-  function ignite(entry) {
+  function ignite() {
     if (lit) return;
-    const bounds = canvas.getBoundingClientRect();
-    const left = surface.x;
-    const top = surface.y;
-    const right = left + surface.w;
-    const bottom = top + surface.h;
-    const x = Math.max(left, Math.min(right, entry.x - bounds.left));
-    const y = Math.max(top, Math.min(bottom, entry.y - bounds.top));
-    const edges = [x - left, right - x, y - top, bottom - y];
-    const edge = edges.indexOf(Math.min(...edges));
-    const entryX = edge === 0 ? left : edge === 1 ? right : x;
-    const entryY = edge === 2 ? top : edge === 3 ? bottom : y;
-    ignitionPoint = [entryX / view[0], entryY / view[1], 1, ignition.igniteSize];
+    ignitionPoint = [(surface.x + surface.w / 2) / view[0], surface.y / view[1], 1, ignition.igniteSize];
     lit = true;
     last = performance.now();
     paceStart = last;

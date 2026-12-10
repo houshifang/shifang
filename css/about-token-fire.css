@@ -11,22 +11,24 @@
   position: absolute;
   inset: 0;
   border-radius: 8px;
-  cursor: crosshair;
   background: linear-gradient(90deg, #211915, rgba(28, 22, 19, 0.18)),
     url('../assets/firecards/seal.webp') center 46% / cover #211915;
 }
 
 .about-token-fire-canvas {
+  --fire-space-above: 8rem;
+  --fire-space-below: 1.25rem;
   position: absolute;
-  inset: -110px -12px -20px;
+  top: calc(-1 * var(--fire-space-above));
+  left: -12px;
   width: calc(100% + 24px);
-  height: calc(100% + 130px);
+  height: calc(100% + var(--fire-space-above) + var(--fire-space-below));
   display: block;
   pointer-events: none;
   z-index: 1;
 }
 
-@media (prefers-reduced-motion: reduce), (any-hover: none) {
+@media (prefers-reduced-motion: reduce) {
   .about-token-fire-cover,
   .about-token-fire-canvas {
     display: none;
