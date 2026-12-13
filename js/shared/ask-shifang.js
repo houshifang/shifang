@@ -82,10 +82,16 @@
     source: launch,
     prewarm: false,
     resolution: Math.min(devicePixelRatio, 1.5),
+    // Keep the original travel and total duration, with a later fade on this small panel.
     waveStyle: {
-      anticipation: 0.12, travel: 1.45, returnSpeed: 1.28,
-      gatherGlow: 0, rimStrength: 0.12, hairlineOpacity: 0.22, hairlineWhite: 0.25,
-      linger: -0.13, rimFade: 1.3, hairlineLinger: 0.18, hairlineFade: 1.24, particleLife: 1.1,
+      gatherGlow: 0,
+      rimStrength: 0.4,
+      hairlineOpacity: 0.38,
+      hairlineWhite: 0.2,
+      linger: 0.65,
+      rimFade: 2.3,
+      hairlineLinger: 0.17,
+      hairlineFade: 2.3,
     },
   };
 

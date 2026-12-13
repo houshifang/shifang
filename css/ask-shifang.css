@@ -78,7 +78,7 @@
   height: min(520px, var(--sf-height, 100dvh) - var(--sf-safe) - var(--sf-gap));
   overflow: hidden;
   background: #191919;
-  border: 1px solid #303030;
+  border: 1px solid #262626;
   border-radius: inherit;
   box-shadow: 0 18px 72px #0007, 0 2px 12px #0003;
 }
