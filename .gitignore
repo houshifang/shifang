@@ -37,3 +37,7 @@ image*.png
 node_modules/
 dist/
 build/
+
+# 私有聊天后端、角色设定和本地 Wrangler 状态
+/tools/ask-shifang/
+/.wrangler/

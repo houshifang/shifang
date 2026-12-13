@@ -1,0 +1,210 @@
+.sf-chat {
+  --sf-gap: clamp(16px, 2.4vw, 32px);
+  --sf-safe: max(var(--sf-gap), env(safe-area-inset-bottom));
+  --sf-icon: 40px;
+  display: grid;
+  isolation: isolate;
+  border-radius: 32px;
+  pointer-events: none;
+  position: fixed;
+  right: max(var(--sf-gap), env(safe-area-inset-right));
+  bottom: calc(var(--sf-safe) + var(--sf-bottom, 0px));
+  z-index: 10000;
+  color: #f7f7f7;
+  font: 400 14px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  cursor: auto;
+  color-scheme: dark;
+}
+
+.sf-chat [hidden] { display: none !important; }
+@supports (corner-shape: superellipse(1.3)) {
+  .sf-chat { border-radius: 42px; }
+  #sf-panel, .sf-chat > canvas { corner-shape: superellipse(1.3); }
+}
+.sf-chat button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.sf-chat :is(button, a):focus-visible {
+  outline: 2px solid #80acff;
+  outline-offset: 3px;
+}
+.sf-chat svg { flex: none; }
+.sf-chat .sf-launch {
+  grid-area: 1 / 1;
+  place-self: end;
+  /* Keep the pill and its outline inside the wave's rounded clipping edge. */
+  margin: 0 6px 6px 0;
+  pointer-events: auto;
+  gap: 7px;
+  padding: 4px 17px 4px 7px;
+  border-radius: 50px;
+  background: #222;
+  color: #f7f7f7;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 24px #0005, 0 0 0 1px #ffffff30;
+}
+.sf-launch[inert] { visibility: hidden; }
+/* Reserve the clover's space in both views while its live canvas moves. */
+.sf-launch:not(:has(.sf-clover))::before,
+#sf-panel header:not(:has(.sf-clover))::before { content: ""; }
+.sf-launch::before, #sf-panel header::before, .sf-clover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--sf-icon);
+  height: var(--sf-icon);
+  pointer-events: none;
+}
+
+#sf-panel {
+  grid-area: 1 / 1;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(388px, calc(100vw - 2 * var(--sf-gap)));
+  height: min(520px, var(--sf-height, 100dvh) - var(--sf-safe) - var(--sf-gap));
+  overflow: hidden;
+  background: #191919;
+  border: 1px solid #303030;
+  border-radius: inherit;
+  box-shadow: 0 18px 72px #0007, 0 2px 12px #0003;
+}
+#sf-panel header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 16px 12px 16px 20px;
+  border-bottom: 1px solid #ffffff14;
+}
+#sf-panel strong { font-size: 16px; font-weight: 600; margin-left: 12px; }
+.sf-chat header button {
+  color: #bbb;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.sf-chat header button:hover { color: #fff; background: #303030; }
+.sf-new { margin-left: auto; }
+.sf-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 22px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  overflow-wrap: anywhere;
+}
+.sf-welcome h2 {
+  margin: 8px 0;
+  font-size: 24px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.sf-welcome p { color: #b5b5b5; font-size: 14px; line-height: 1.7; }
+.sf-suggestions { display: grid; margin-top: 26px; gap: 8px; }
+.sf-suggestions button {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  background: #252525;
+  color: #ededed;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+.sf-suggestions button:hover { background: #313131; }
+.sf-suggestions svg, .sf-links svg { width: 16px; height: 16px; color: #aaa; }
+.sf-log { display: grid; gap: 20px; white-space: pre-wrap; }
+.sf-user {
+  justify-self: end;
+  max-width: 86%;
+  padding: 10px 15px;
+  border-radius: 18px 18px 4px 18px;
+  background: #343434;
+}
+.sf-assistant { line-height: 1.8; }
+.sf-waiting { color: #aaa; }
+.sf-error { color: #ffb4ab; font-size: 14px; }
+.sf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sf-links a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #ffffff26;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 12px;
+}
+.sf-links a:hover { color: white; background: #ffffff10; }
+.sf-chat form {
+  --send-size: 34px;
+  --send-gap: 9px;
+  --input-border: 1px;
+  display: flex;
+  align-items: flex-end;
+  margin: 0 14px 14px;
+  padding: var(--send-gap) var(--send-gap) var(--send-gap) 18px;
+  /* Keep the lower arc centered on the send button as the textarea grows. */
+  border-radius: calc(var(--send-size) / 2 + var(--send-gap) + var(--input-border));
+  background: #242424;
+  border: var(--input-border) solid #ffffff20;
+}
+.sf-chat form:focus-within { border-color: #ffffff55; }
+.sf-chat textarea {
+  width: 100%;
+  resize: none;
+  padding: 5px 9px 5px 0;
+  min-height: var(--send-size);
+  border: 0;
+  outline: none;
+  color: white;
+  background: transparent;
+  font: inherit;
+  line-height: 24px;
+  overscroll-behavior: contain;
+}
+.sf-chat textarea::placeholder { color: #a4a4a4; }
+.sf-chat .sf-send {
+  width: var(--send-size);
+  height: var(--send-size);
+  background: #fafafa;
+  border-radius: 50%;
+  color: #111;
+}
+.sf-chat .sf-send:disabled { background: #444; color: #aaa; cursor: default; }
+@media (hover: hover) {
+  .sf-chat .sf-send:enabled:hover { background-color: #dedede; }
+}
+.sf-stop { height: 12px; width: 12px; background: currentColor; border-radius: 2px; }
+@media (max-width: 560px) {
+  .hero-section .hero-description { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .sf-chat { --sf-gap: 12px; --sf-icon: 36px; }
+  .sf-chat .sf-launch { padding: 4px 13px 4px 6px; gap: 5px; font-size: 13px; }
+  .sf-chat textarea { font-size: 16px; }
+  #sf-panel header { padding-block: 12px; }
+  .sf-scroll { padding: 16px; }
+  .sf-suggestions button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sf-panel :is(button, a) { transition: background-color .22s ease, color .22s ease; }
+  #sf-panel form { transition: border-color .26s ease; }
+  .sf-launch { transition: transform .2s ease; }
+  .sf-launch:hover { transform: translateY(-2px); }
+}
