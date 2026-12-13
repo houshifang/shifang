@@ -20,7 +20,7 @@ html, body {
 }
 
 .design-challenge-page .header {
-  padding: 1rem 3rem;
+  padding-block: 1rem;
   background: #111;
   border-bottom: 1px solid rgb(255 255 255 / .06);
 }
@@ -120,6 +120,6 @@ html, body {
 
 @media (max-width: 768px) {
   :root { --gallery-header-height: 61px; }
-  .design-challenge-page .header { padding: .75rem 1.5rem; }
+  .design-challenge-page .header { padding-block: .75rem; }
 }
 

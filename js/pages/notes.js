@@ -58,8 +58,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initSmoothScroll();
 
-  window.initArticleReveal?.(document.querySelector(".notes-main, .quality-main"), [
-    ".notes-list > .note-article",
+  const notes = document.querySelector(".notes-main");
+  if (notes) {
+    const root = document.documentElement;
+    if (root.classList.contains("notes-pending")) {
+      root.classList.remove("notes-pending");
+      window.initPageReveal?.(notes, ".notes-intro > *, .notes-list > .note-article");
+    }
+    return;
+  }
+
+  window.initArticleReveal?.(document.querySelector(".quality-main"), [
     ".quality-showcase",
     ".quality-section > *",
     ".quality-article > .quality-final-image",

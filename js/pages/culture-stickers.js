@@ -6,4 +6,5 @@ window.initArticleReveal?.(document.querySelector('.sticker-case'), [
   '.sticker-lettering > li',
   '.sticker-poster',
   '.sticker-art',
+  '.sticker-photo',
 ].join(', '));

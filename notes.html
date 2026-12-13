@@ -18,15 +18,30 @@
   <title>随手记 — 仕方</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .notes-pending .notes-main { visibility: hidden; }
+  </style>
+  <script>
+    // Hide only until the entrance is ready. Slow or failed scripts must leave the notes readable.
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("notes-pending");
+      setTimeout(() => document.documentElement.classList.remove("notes-pending"), 1500);
+    }
+  </script>
+  <script src="./assets/vendor/gsap.min.js" defer></script>
+  <script src="./assets/vendor/lenis.min.js" defer></script>
+  <script src="./js/shared/page-reveal.js" defer></script>
+  <script src="./js/pages/notes.js?v=notes-reveal" defer></script>
 </head>
 <body class="notes-page">
   <div class="container">
     <header class="header">
       <div class="header-logo"><a href="index.html">仕方</a></div>
       <nav class="nav" aria-label="主导航">
-        <a href="index.html#work">作品</a>
+        <a href="index.html">主页</a>
         <a href="https://www.figma.com/proto/aO2AUhVDkXTRNBuerHVk2A/%E4%BE%AF%E4%BB%95%E6%96%B9-%E4%BD%9C%E5%93%81%E9%9B%86?node-id=1-254&amp;viewport=126%2C377%2C0.54&amp;t=DtWwvMKI6NjoDiW0-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">作品集</a>
         <a href="resources.html">资源</a>
+        <a href="notes.html" aria-current="page">随手记</a>
         <a href="about.html">关于我</a>
         <a href="about.html#contact">联系</a>
       </nav>
@@ -47,10 +62,23 @@
           <span>Back</span>
         </a>
         <h1 class="notes-title">Notes</h1>
-        <p class="notes-subtitle">记录设计思考与生活感悟的随笔空间</p>
       </header>
 
       <section class="notes-list" aria-label="随笔文章列表">
+        <article class="note-article">
+          <h2 class="note-article-title">AI 产品设计思维</h2>
+          <div class="note-article-body">
+            <p>不要把确定性的问题交给概率性的模型解决。能用代码解决的确定性问题，就用代码；需要理解、推理、判断的问题，再交给 AI。</p>
+          </div>
+        </article>
+
+        <article class="note-article">
+          <h2 class="note-article-title">要具备 Agent 落地思维</h2>
+          <div class="note-article-body">
+            <p>先看懂业务，找出团队在哪些环节反复做同样的事，协作时又常卡在哪里。再用 Agent 串起不同的 AI 能力，改进工作流程。效果如何？看团队省了多少时间和成本，交付快了多少。</p>
+          </div>
+        </article>
+
         <article class="note-article">
           <h2 class="note-article-title">珍惜提问题的人</h2>
           <div class="note-article-body">
@@ -174,10 +202,6 @@
 
   <click-spark></click-spark>
 
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/lenis.min.js"></script>
-  <script src="./js/shared/page-reveal.js?v=article-reveal" defer></script>
-  <script src="./js/pages/notes.js?v=article-reveal"></script>
   <script src="./js/shared/click-spark.js" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
   <script src="./js/shared/site-footer.js" defer></script>

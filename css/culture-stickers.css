@@ -27,7 +27,8 @@
 }
 
 .sticker-hero-background,
-.sticker-poster-background {
+.sticker-poster-background,
+.sticker-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -329,6 +330,11 @@
 
 .sticker-poster-label--right {
   left: 78.3%;
+}
+
+.sticker-photo {
+  max-width: min(88%, 54rem);
+  margin-inline: auto;
 }
 
 .sticker-case-footer {

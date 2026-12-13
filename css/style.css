@@ -109,6 +109,7 @@ body {
 .nav a {
   position: relative;
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   min-height: 36px;
   color: #ffffff;
@@ -396,7 +397,7 @@ body {
     justify-content: flex-end;
     gap: clamp(0.5rem, 2vw, 1rem);
     min-width: 0;
-    font-size: 0.9375rem;
+    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
     letter-spacing: 0.04em;
   }
   .header-right {
@@ -423,6 +424,13 @@ body {
   }
   .project-info h3 {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    padding-inline: 1rem;
+    column-gap: 0.75rem;
   }
 }
 
