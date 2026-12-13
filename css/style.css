@@ -1,5 +1,6 @@
 :root {
   --theme-color: #0863ff;
+  --project-title-size: clamp(1rem, 1.55vw, 1.45rem);
 }
 
 * {
@@ -112,8 +113,15 @@ body {
   white-space: nowrap;
   align-items: center;
   min-height: 36px;
-  color: #ffffff;
+  color: #aaa;
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a[aria-current],
+.nav a:hover,
+.nav a:focus-visible {
+  color: #fff;
 }
 
 .nav a[aria-current]::after {
@@ -295,7 +303,7 @@ body {
 
 .project-info h3 {
   max-width: none;
-  font-size: clamp(1rem, 1.55vw, 1.45rem);
+  font-size: var(--project-title-size);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.12;
@@ -474,11 +482,12 @@ body {
   transform: translateX(-4px);
 }
 
+.resources-intro h1,
 .notes-title {
-  font-size: clamp(3rem, 8vw, 5.75rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 0.95;
+  line-height: 1.2;
 }
 
 .notes-subtitle {
@@ -589,6 +598,9 @@ body {
   }
   .note-article {
     padding: 3rem 0;
+  }
+  .notes-list .note-article-title {
+    font-size: var(--project-title-size);
   }
   .note-article-meta {
     margin-bottom: 1.5rem;
