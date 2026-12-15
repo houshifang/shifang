@@ -43,12 +43,12 @@
     <section id="sf-panel" role="dialog" aria-label="聊聊" hidden>
       <header>
         <strong>仕方</strong>
-        <button class="sf-new" aria-label="新对话" title="新对话">${icon('M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M17 4l3 3M10 14l1-4 7-7a2.12 2.12 0 0 1 3 3l-7 7-4 1Z')}</button>
+        <button class="sf-new" aria-label="新对话" title="新对话">${icon('M5 12h14M12 5v14')}</button>
         <button class="sf-close" aria-label="收起对话" title="收起对话">${icon('m6 9 6 6 6-6')}</button>
       </header>
       <div class="sf-scroll">
         <div class="sf-welcome">
-          <h2>你好，想聊点什么？</h2>
+          <h2>我们聊点什么？</h2>
           <p>我是仕方的 AI 分身。你可以问我做过的项目、设计思路，或是我平时怎么用 AI。</p>
           <div class="sf-suggestions"></div>
         </div>
@@ -85,6 +85,10 @@
     // Keep the original travel and total duration, with a later fade on this small panel.
     waveStyle: {
       gatherGlow: 0,
+      // Keep the gathering particles close to the pill on both open and return.
+      particleGap: 4,
+      particleFlight: 12,
+      particleReach: 104,
       rimStrength: 0.4,
       hairlineOpacity: 0.38,
       hairlineWhite: 0.2,

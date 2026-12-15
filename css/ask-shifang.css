@@ -11,7 +11,7 @@
   bottom: calc(var(--sf-safe) + var(--sf-bottom, 0px));
   z-index: 10000;
   color: #f7f7f7;
-  font: 400 14px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font: 400 13px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif;
   text-align: left;
   letter-spacing: normal;
   cursor: auto;
@@ -115,7 +115,7 @@
   line-height: 1.35;
   letter-spacing: -.035em;
 }
-.sf-welcome p { color: #b5b5b5; font-size: 14px; line-height: 1.7; }
+.sf-welcome p { color: #b5b5b5; font-size: inherit; line-height: 1.7; }
 .sf-suggestions { display: grid; margin-top: 26px; gap: 8px; }
 .sf-suggestions button {
   justify-content: space-between;
@@ -124,7 +124,6 @@
   background: #252525;
   color: #ededed;
   border-radius: 12px;
-  font-size: 14px;
   text-align: left;
 }
 .sf-suggestions button:hover { background: #313131; }
@@ -139,7 +138,7 @@
 }
 .sf-assistant { line-height: 1.8; }
 .sf-waiting { color: #aaa; }
-.sf-error { color: #ffb4ab; font-size: 14px; }
+.sf-error { color: #ffb4ab; }
 .sf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .sf-links a {
   display: inline-flex;
@@ -166,7 +165,7 @@
   background: #242424;
   border: var(--input-border) solid #ffffff20;
 }
-.sf-chat form:focus-within { border-color: #ffffff55; }
+.sf-chat form:focus-within { border-color: #ffffff38; }
 .sf-chat textarea {
   width: 100%;
   resize: none;
@@ -200,7 +199,6 @@
   .sf-chat textarea { font-size: 16px; }
   #sf-panel header { padding-block: 12px; }
   .sf-scroll { padding: 16px; }
-  .sf-suggestions button { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #sf-panel :is(button, a) { transition: background-color .22s ease, color .22s ease; }
