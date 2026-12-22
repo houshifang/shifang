@@ -662,19 +662,6 @@ body {
   margin: 0 0 2.25rem;
 }
 
-.about-profile {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.about-portrait {
-  display: block;
-  width: 5rem;
-  height: auto;
-  border-radius: 0.375rem;
-}
-
 .about-page .notes-title {
   color: var(--about-heading);
   font-size: 1.75rem;
@@ -1044,7 +1031,10 @@ body {
   font-size: 0.875rem;
 }
 
-.about-social-card:hover,
+.about-social-card:hover {
+  border-color: #383838;
+}
+
 .about-social-card:focus-visible {
   border-color: var(--about-muted);
 }
@@ -1211,14 +1201,6 @@ img.about-contact-icon {
 
   .about-page .notes-intro {
     margin-bottom: 1.75rem;
-  }
-
-  .about-profile {
-    gap: 0.875rem;
-  }
-
-  .about-portrait {
-    width: 4rem;
   }
 
   .about-skills,
