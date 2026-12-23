@@ -193,7 +193,6 @@
 }
 .sf-stop { height: 12px; width: 12px; background: currentColor; border-radius: 2px; }
 @media (max-width: 560px) {
-  .hero-section .hero-description { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   .sf-chat { --sf-gap: 12px; --sf-icon: 36px; }
   .sf-chat .sf-launch { padding: 4px 13px 4px 6px; gap: 5px; font-size: 13px; }
   .sf-chat textarea { font-size: 16px; }

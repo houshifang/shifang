@@ -14,8 +14,9 @@
 
 const MATTER_CDN = "https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js";
 
+const FOOTER_NAME = "SHIFANG.";
 const WORDS = [
-  "Hi", "I'm", "SHIFANG.", "a", "UX", "AI", "Product", "DESIGNER", "based", "in",
+  "Hi", "I'm", FOOTER_NAME, "a", "UX", "AI", "Product", "DESIGNER", "based", "in",
   "BEIJING", "experience", "products", "0→1", "conversational", "interfaces", "generative", "UI",
   "image", "generation", "CURSOR", "building", "VIBE", "coding", "workflows", "love",
   "crafting", "pixels", "exploring", "motion", "ideas", "designing", "writing", "notes",
@@ -147,7 +148,7 @@ class SiteFooter extends HTMLElement {
     const fragment = document.createDocumentFragment();
     const pieces = WORDS.map((word) => {
       const span = document.createElement("span");
-      span.className = "word";
+      span.className = word === FOOTER_NAME ? "word footer-name" : "word";
       span.textContent = word;
       return span;
     });

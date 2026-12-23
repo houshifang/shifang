@@ -2,24 +2,6 @@
   const controls = document.querySelector('.resources-controls');
   if (!controls) return;
 
-  const initSmoothScroll = () => {
-    if (!window.Lenis || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-
-    const lenis = new window.Lenis({
-      lerp: 0.075,
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1,
-      smoothWheel: true,
-    });
-    const raf = (time) => {
-      lenis.raf(time);
-      window.requestAnimationFrame(raf);
-    };
-    window.requestAnimationFrame(raf);
-    return lenis;
-  };
-  const lenis = initSmoothScroll();
-
   const buttons = Array.from(document.querySelectorAll('.resources-filters button'));
   const reset = document.querySelector('.resources-reset');
   const empty = document.querySelector('.resources-empty');
@@ -43,7 +25,7 @@
     reset.disabled = !selected.size;
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(selected.has(button.dataset.format))));
     // 筛选会改变列表高度，立即同步可滚动范围。
-    lenis?.resize();
+    window.siteScroll?.resize();
   };
 
   const clear = () => {
@@ -64,9 +46,4 @@
 
   window.initPageReveal?.(document.querySelector('.resources-main'),
     '.resources-intro > *, .resources-section-heading, .resources-controls, .resource-link');
-
-  const header = document.querySelector('.header');
-  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 80);
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
 })();

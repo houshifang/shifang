@@ -64,7 +64,7 @@ function createPage({ reducedMotion = false, supportsDecode = true, readyState =
   }
   const hero = new Surface();
   hero.querySelectorAll = () => [];
-  hero.querySelector = () => ({});
+  hero.querySelector = selector => selector === ".hero-clock time" ? null : {};
   hero.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1000, bottom: 700 });
   const document = new Surface();
   document.hidden = false;

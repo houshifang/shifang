@@ -54,7 +54,7 @@
 .trust-service-path-wrap { margin-top: 1.25rem; overflow-x: auto; border: 1px solid var(--trust-panel-border); border-radius: var(--trust-panel-radius); background: #111; scrollbar-width: thin; }
 .trust-service-path-wrap:focus-visible { outline: 2px solid var(--trust-accent); outline-offset: 4px; }
 .trust-service-path { width: 100%; min-width: 49rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-.trust-service-path td { position: relative; padding: 1rem 0.75rem; color: #ddd; font-size: var(--trust-size-body); line-height: 1.7; text-align: center; white-space: nowrap; }
+.trust-service-path td { position: relative; padding: 1rem 0.75rem; color: #ddd; font-size: var(--article-body-size); line-height: 1.7; text-align: center; white-space: nowrap; }
 .trust-service-path td + td { border-left: 1px solid var(--trust-panel-border); }
 .trust-service-step { display: block; margin-bottom: 0.35rem; color: #fff; font-size: var(--trust-size-caption); font-variant-numeric: tabular-nums; }
 .trust-service-path td:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -0.6rem; z-index: 1; width: 1.2rem; transform: translateY(-50%); background: #111; color: #888; font-size: var(--trust-size-caption); line-height: 1.5; }
@@ -76,7 +76,7 @@
   .trust-case-gallery, .trust-product-comparison { gap: 0.5rem; }
 }
 .trust-design-drafts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 1.5rem; }
-.trust-related-project { margin-top: var(--trust-space-block); color: #bbb; font-size: var(--trust-size-body); line-height: 1.75; }
+.trust-related-project { margin-top: var(--trust-space-block); color: #bbb; font-size: var(--article-body-size); line-height: 1.75; }
 .trust-related-project a { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
 .trust-design-drafts figure { min-width: 0; margin: 0; }
 .trust-design-drafts img { display: block; width: 100%; height: auto; border: 1px solid var(--trust-panel-border); border-radius: var(--trust-panel-radius); }
@@ -91,7 +91,7 @@
 .trust-impact-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; }
 .trust-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .trust-page section[id] { scroll-margin-top: 6rem; }
-.trust-quote { margin: 2rem 0; padding: 0.2rem 0 0.2rem 1.35rem; border-left: 2px solid #fff; color: #eee; font-size: 0.95rem; line-height: 1.85; }
+.trust-quote { margin: 2rem 0; padding: 0.2rem 0 0.2rem 1.35rem; border-left: 2px solid #fff; color: #eee; font-size: var(--article-body-size); line-height: 1.85; }
 .trust-table-wrap { margin-top: 2rem; border: 1px solid #292929; border-radius: 0.35rem; overflow: hidden; }
 .trust-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.8rem; line-height: 1.8; }
 .trust-table caption { padding: 1rem 1.25rem; text-align: left; color: #b3b3b3; background: #0b0b0b; font-size: 0.72rem; }
@@ -102,7 +102,6 @@
 .trust-page a:focus-visible { outline: 2px solid var(--trust-accent); outline-offset: 5px; }
 @media (max-width: 768px) {
   .trust-page:not(.payment-preview) .notes-title { font-size: min(4.2rem, 6.5vw); white-space: nowrap; }
-  .trust-quote { font-size: 0.92rem; }
   .trust-roadmap { padding: 0.75rem; }
   .trust-roadmap li { padding: 0.9rem 0.85rem; }
   .trust-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -113,13 +112,13 @@
   .trust-table { font-size: 0.73rem; }
 }
 
-/* 原版案例的字号层级：大标题沿用站点，其余内容统一为四档。 */
+/* 正文沿用全站字号，案例的标题、标签和图注单独设置。 */
 .trust-page:not(.payment-preview) {
   --trust-panel-radius: 0.5rem;
   --trust-panel-border: #333;
   --trust-size-section: clamp(1.45rem, 2.4vw, 1.85rem);
   --trust-size-subheading: 1.05rem;
-  --trust-size-body: 0.95rem;
+  --trust-size-label: 0.95rem;
   --trust-size-caption: 0.75rem;
   --trust-space-paragraph: 0.75rem;
   --trust-space-heading: 0.75rem;
@@ -197,17 +196,14 @@
   .quality-insight-card h3
 ) { font-size: var(--trust-size-subheading); }
 
+.trust-page:not(.payment-preview) .trust-roadmap h4 { font-size: var(--trust-size-label); }
+
 .trust-page:not(.payment-preview) :is(
-  .note-article-body,
-  .quality-summary dd,
-  .trust-quote,
-  .trust-roadmap h4,
   .trust-flow li,
-  .quality-insight-card p,
   .trust-action-problem,
   .trust-validation li,
   .trust-table
-) { font-size: var(--trust-size-body); }
+) { font-size: var(--article-body-size); }
 
 .trust-page:not(.payment-preview) :is(
   .trust-roadmap p,
@@ -261,7 +257,7 @@
 .trust-research-shot { min-width: 0; margin: 0; border: 1px solid var(--trust-panel-border); border-radius: var(--trust-panel-radius); background: #101010; overflow: hidden; }
 .trust-research-shot img { display: block; width: 100%; height: auto; }
 .trust-research-shot figcaption { padding: 1rem; border-top: 1px solid var(--trust-panel-border); color: #aaa; font-size: var(--trust-size-caption); line-height: 1.8; }
-.trust-research-shot-title { display: block; margin-bottom: 0.5rem; color: #eee; font-size: var(--trust-size-body); font-weight: 500; }
+.trust-research-shot-title { display: block; margin-bottom: 0.5rem; color: #eee; font-size: var(--trust-size-label); font-weight: 500; }
 .trust-research-shot figcaption p { margin: 0; }
 @media (max-width: 768px) {
   .trust-research-gallery { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -276,7 +272,7 @@
 .trust-research-synthesis { margin-top: 2.5rem; }
 .trust-research-synthesis h3 { margin-top: 0; }
 .trust-research-patterns { margin: 1.25rem 0 0; border-top: 1px solid var(--trust-panel-border); }
-.trust-research-patterns > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #242424; font-size: var(--trust-size-body); line-height: 1.8; }
+.trust-research-patterns > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #242424; font-size: var(--article-body-size); line-height: 1.8; }
 .trust-research-patterns dt { color: #eee; font-weight: 500; }
 .trust-research-patterns dd { margin: 0; color: #bbb; }
 .trust-research-takeaway { border-left-width: 3px; }
@@ -288,7 +284,7 @@
 
 /* 篇末研究资料默认收起，使用原生折叠交互。 */
 .trust-research-appendix { margin-top: 1rem; border: 1px solid var(--trust-panel-border); border-radius: var(--trust-panel-radius); }
-.trust-research-appendix > summary { display: flex; align-items: center; gap: 0.75rem; padding: 1.25rem 1.5rem; color: #eee; font-size: var(--trust-size-body); line-height: 1.8; list-style: none; cursor: pointer; }
+.trust-research-appendix > summary { display: flex; align-items: center; gap: 0.75rem; padding: 1.25rem 1.5rem; color: #eee; font-size: var(--trust-size-label); line-height: 1.8; list-style: none; cursor: pointer; }
 .trust-research-appendix > summary::marker { content: ''; }
 .trust-research-appendix > summary::-webkit-details-marker { display: none; }
 .trust-appendix-toggle { display: grid; place-items: center; flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border: 1px solid var(--trust-panel-border); border-radius: var(--trust-panel-radius); background: #181818; }
@@ -301,7 +297,7 @@
 .trust-research-appendix > summary:focus-visible { outline: 2px solid var(--trust-accent); outline-offset: -4px; border-radius: inherit; }
 .trust-appendix-content { display: grid; gap: 2rem; padding: 1.5rem; border-top: 1px solid var(--trust-panel-border); }
 .trust-appendix-content figure { min-width: 0; margin: 0; }
-.trust-appendix-content figcaption { margin-bottom: 0.8rem; color: #bbb; font-size: var(--trust-size-body); line-height: 1.8; }
+.trust-appendix-content figcaption { margin-bottom: 0.8rem; color: #bbb; font-size: var(--trust-size-label); line-height: 1.8; }
 .trust-appendix-content img { display: block; width: 100%; height: auto; border-radius: var(--trust-panel-radius); }
 @media (max-width: 768px) {
   .trust-research-appendix > summary, .trust-appendix-content { padding: 1rem; }

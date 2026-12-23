@@ -16,7 +16,9 @@
   <meta name="twitter:image" content="https://houshifang.github.io/shifang/assets/projects/culture-stickers/cover-design-unchained.webp">
   <title>团队文化贴纸 — 仕方</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/article.css">
   <link rel="stylesheet" href="./css/culture-stickers.css">
   <link rel="stylesheet" href="./css/ask-shifang.css">
   <script src="./js/shared/ask-shifang.js" defer></script>
@@ -26,9 +28,9 @@
     <header class="header">
       <div class="header-logo"><a href="index.html">仕方</a></div>
       <nav class="nav" aria-label="主导航">
-        <a href="index.html">主页</a>
-        <a href="https://www.figma.com/proto/aO2AUhVDkXTRNBuerHVk2A/%E4%BE%AF%E4%BB%95%E6%96%B9-%E4%BD%9C%E5%93%81%E9%9B%86?node-id=1-254&amp;viewport=126%2C377%2C0.54&amp;t=DtWwvMKI6NjoDiW0-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">作品集</a>
+        <a href="index.html#work" aria-current="page">作品</a>
         <a href="resources.html">资源</a>
+        <a href="design-challenge.html">探索</a>
         <a href="notes.html">手记</a>
         <a href="about.html">关于我</a>
         <a href="about.html#contact">联系</a>
@@ -41,7 +43,7 @@
     </header>
 
     <main class="sticker-case">
-      <div data-notes-intro>
+      <div data-article-intro>
         <a class="notes-back" href="index.html#work" aria-label="返回首页作品区">
           <svg class="notes-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m12 19-7-7 7-7"/>
@@ -200,11 +202,11 @@
   <site-footer></site-footer>
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
+  <script src="./js/shared/site-nav.js?v=shared-scroll" defer></script>
   <script src="./js/shared/page-reveal.js?v=article-reveal" defer></script>
-  <script src="./js/pages/notes.js?v=article-reveal" defer></script>
+  <script src="./js/shared/article-reveal.js" defer></script>
   <script src="./js/pages/culture-stickers.js?v=article-reveal" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
   <script src="./js/shared/site-footer.js" defer></script>
-  <script src="./js/shared/site-nav.js" defer></script>
 </body>
 </html>

@@ -1,26 +1,73 @@
 (() => {
-  const links = document.querySelectorAll('.header .nav a');
-  const pageName = (pathname) => {
-    const name = pathname.split('/').pop() || 'index.html';
-    return name.includes('.') ? name : `${name}.html`;
-  };
-  const page = pageName(window.location.pathname);
-  const workPages = new Set(['index.html', 'ai-design-evolution.html', 'trust-conversion.html', 'culture-stickers.html', 'design-challenge.html']);
+  const header = document.querySelector('.header');
+  if (!header) return;
 
-  function updateNavigation() {
-    const isContact = page === 'about.html' && window.location.hash === '#contact';
-    links.forEach((link) => {
-      const target = new URL(link.href, window.location.href);
-      const targetPage = pageName(target.pathname);
-      const active = page === 'about.html'
-        ? targetPage === 'about.html' && (isContact ? target.hash === '#contact' : !target.hash)
-        : workPages.has(page) ? targetPage === 'index.html' : targetPage === page && !target.hash;
-      if (active) link.setAttribute('aria-current', isContact ? 'location' : 'page');
-      else link.removeAttribute('aria-current');
+  const workLink = header.querySelector('.nav a[href="#work"]');
+  const work = workLink && document.getElementById('work');
+  const contact = document.getElementById('contact');
+  const contactLink = header.querySelector('.nav a[href="about.html#contact"]');
+  const aboutLink = header.querySelector('.nav a[href="about.html"]');
+  let scheduled = false;
+  const updateHeader = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 80);
+    if (work) {
+      const inWork = work.getBoundingClientRect().top <= header.offsetHeight + 1;
+      if (inWork) workLink.setAttribute('aria-current', 'location');
+      else workLink.removeAttribute('aria-current');
+    }
+    if (contact && contactLink && aboutLink) {
+      const { top, bottom } = contact.getBoundingClientRect();
+      const inContact = top <= window.innerHeight / 2 || bottom <= window.innerHeight;
+      if (inContact !== contactLink.hasAttribute('aria-current')) {
+        const active = inContact ? contactLink : aboutLink;
+        const previous = inContact ? aboutLink : contactLink;
+        previous.removeAttribute('aria-current');
+        active.setAttribute('aria-current', inContact ? 'location' : 'page');
+      }
+    }
+    scheduled = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateHeader);
+  }, { passive: true });
+  window.addEventListener('pageshow', updateHeader);
+  if (work || contact) window.addEventListener('resize', updateHeader);
+  updateHeader();
+})();
+
+// 仅加载 Lenis 的页面启用平滑滚动。资源筛选后可主动更新滚动范围。
+(() => {
+  if (!window.Lenis) return;
+  const smooth = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const ticker = window.gsap?.ticker;
+  let lenis;
+  const tick = seconds => lenis.raf(seconds * 1000);
+
+  function updateScroll() {
+    if (smooth.matches === Boolean(lenis)) return;
+    if (!smooth.matches) {
+      ticker?.remove(tick);
+      lenis.destroy();
+      lenis = null;
+      return;
+    }
+
+    lenis = new window.Lenis({
+      lerp: 0.075,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1,
+      smoothWheel: true,
+      autoRaf: !ticker,
     });
+    if (ticker) {
+      ticker.add(tick);
+      ticker.lagSmoothing(0);
+    }
   }
 
-  updateNavigation();
-  window.addEventListener('hashchange', updateNavigation);
-  window.addEventListener('pageshow', updateNavigation);
+  window.siteScroll = { resize: () => lenis?.resize() };
+  smooth.addEventListener('change', updateScroll);
+  updateScroll();
 })();

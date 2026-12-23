@@ -1,0 +1,154 @@
+/* 手记、作品与个人介绍共用的标题、返回链接和正文排版。 */
+.notes-main {
+  padding: var(--page-padding);
+}
+
+.notes-intro {
+  max-width: 42rem;
+  margin: 0 auto 5rem;
+}
+
+.notes-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 2.75rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.notes-back-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.notes-back:hover {
+  color: var(--color-text);
+}
+
+.notes-back:hover .notes-back-icon {
+  transform: translateX(-4px);
+}
+
+.notes-subtitle {
+  margin-top: 1.4rem;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.notes-list {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.note-article {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.note-article:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.note-article-title {
+  margin-bottom: 0.85rem;
+  color: var(--color-text);
+  font-size: var(--article-title-size);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.note-article-meta {
+  display: block;
+  margin-bottom: 2.25rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.note-article-body {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--article-body-size);
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+}
+
+.note-article-body p {
+  margin-bottom: 1.15em;
+}
+
+.note-article-body p:last-child {
+  margin-bottom: 0;
+}
+
+.note-article-body ol,
+.note-article-body ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.3rem 0 1.15em;
+  padding-left: 1.25rem;
+}
+
+.note-article-body li {
+  padding-left: 0.25rem;
+}
+
+.note-article-body h3 {
+  margin-top: 2.4em;
+  margin-bottom: 0.85em;
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.note-article-body strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.notes-footer {
+  max-width: 42rem;
+  margin: 4rem auto 0;
+  padding-top: 3rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.notes-footer .notes-back {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .notes-intro {
+    margin-bottom: 3.25rem;
+  }
+  .notes-back {
+    margin-bottom: 1.75rem;
+  }
+  .note-article {
+    padding: 3rem 0;
+  }
+  .notes-list .note-article-title {
+    font-size: var(--project-title-size);
+  }
+  .note-article-meta {
+    margin-bottom: 1.5rem;
+  }
+  .note-article-body {
+    line-height: 1.8;
+  }
+}

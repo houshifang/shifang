@@ -1,0 +1,28 @@
+:root {
+  --theme-color: #0863ff;
+  --color-bg: #000;
+  --color-text: #fff;
+  --color-muted: #aaa;
+  --color-divider: rgba(255, 255, 255, 0.08);
+
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nav-font-size: 0.875rem;
+  --project-title-size: clamp(1rem, 1.55vw, 1.25rem);
+  --article-title-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  --article-body-size: 0.875rem;
+
+  --page-gutter: 3rem;
+  --page-padding: 9rem var(--page-gutter) 2rem;
+  --radius-thumbnail: 4px;
+  --radius-card: 0.75rem;
+  --radius-figure: 0.35rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-font-size: clamp(0.8125rem, 3.6vw, 0.875rem);
+    --page-gutter: 1.5rem;
+    --page-padding: 7rem var(--page-gutter) 1.5rem;
+  }
+}

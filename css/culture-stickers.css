@@ -157,7 +157,7 @@
   width: 39.75cqw;
   margin: 2.1cqw 3.75cqw 0 auto;
   color: #dedede;
-  font-size: clamp(0.8125rem, 1.33cqw, 1.125rem);
+  font-size: var(--article-body-size);
   line-height: 1.92;
 }
 

@@ -32,7 +32,13 @@
 ├── ai-design-evolution.html # AI 审美进化复盘
 ├── trust-conversion.html  # AI 建站付费体验设计复盘
 ├── css/
-│   ├── style.css           # 全局样式
+│   ├── tokens.css          # 颜色、字体、间距、圆角和缓动变量
+│   ├── base.css            # 基础样式、导航、通用标题与页脚
+│   ├── home.css            # 首页与作品列表
+│   ├── article.css         # 手记与详情页共用排版
+│   ├── about.css           # 关于页
+│   ├── quality.css         # 两篇设计复盘共用布局
+│   ├── style.css           # 独立首页预览的兼容入口
 │   ├── design-challenge.css # 画廊布局与导航适配
 │   ├── trust-conversion.css # 付费体验复盘补充样式
 │   └── resources.css       # 资源列表与筛选样式
@@ -48,13 +54,18 @@
 │   │   └── resources.js    # 资源筛选与平滑滚动
 │   └── shared/            # 跨页面共用交互
 │       ├── click-spark.js
-│       ├── site-nav.js
+│       ├── site-nav.js     # 页头状态、作品锚点与平滑滚动
+│       ├── page-reveal.js  # 通用入场动画
+│       ├── article-reveal.js # 作品页标题和长文入场
 │       ├── site-footer.js
 │       └── trail-images.js # 首页拖尾与全站页脚共用的图片
 ├── tests/
+│   ├── site-layout.test.cjs # 导航同步、资源依赖和滚动偏好
 │   ├── home-trail.test.cjs # 首页动效回归检查
 │   └── design-challenge-geometry.test.cjs # 画廊几何与惯性检查
 ├── tools/
+│   ├── site-header.html    # 正式页面的导航模板
+│   ├── sync-header.cjs     # 修改模板后同步到静态 HTML
 │   └── compress-images.py # 图片压缩工具（PNG/JPG → WebP）
 └── assets/
     ├── site/               # favicon、光标、微信二维码
@@ -83,6 +94,23 @@ npx serve .
 
 打开浏览器访问 `http://localhost:5500` 即可。
 
+## 公共导航与页面维护
+
+修改导航文案、链接或标志时，编辑 `tools/site-header.html`，再运行以下命令。同步脚本只替换正式页面里的站点页头。提交时一并保留更新后的 HTML，部署无需执行脚本。
+
+```bash
+node tools/sync-header.cjs
+node --test tests/*.test.cjs
+```
+
+新增页面时，复制结构相近的页面，在 `tools/sync-header.cjs` 的 `sections` 中登记文件名和当前栏目链接，再同步导航。首页的 `{{home}}` 和 `{{work}}` 分别生成 `#top` 和 `#work`，其他页面会加上 `index.html` 前缀。独立预览不参与同步。
+
+点击左上角的「仕方」可回到首页。「作品」跳到精选作品区，原有 Figma 作品集链接在该区标题旁。「探索」打开设计打卡画廊。首页时钟按 `Asia/Shanghai` 时区显示北京时间，与访客所在时区无关。
+
+正式页面先加载 `css/tokens.css` 和 `css/base.css`，再按需加载正文排版与页面样式。通用颜色、间距等优先在 `tokens.css` 调整。页面专属动效保留在 `js/pages/`，跨页复用的逻辑放在 `js/shared/`。
+
+普通页面在 GSAP、Lenis 之后加载 `site-nav.js`。只有精细指针设备且用户没有选择减少动态效果时才开启平滑滚动。筛选等操作改变内容高度后可调用 `window.siteScroll?.resize()`。手记只加载自己的页面脚本，作品页通过 `page-reveal.js` 和 `article-reveal.js` 接入入场动画。
+
 ## 首页动效检查
 
 ```bash
@@ -93,7 +121,7 @@ node --test tests/home-trail.test.cjs
 
 ## 设计画廊维护
 
-正式入口仍是 `design-challenge.html`，首页作品卡片无需改链接。导航复用全站 `.header` 样式和 `js/shared/site-nav.js`，画廊区域随导航实际高度调整；预览使用原生 dialog 覆盖整个窗口。
+正式入口仍是 `design-challenge.html`，首页作品卡片无需改链接。画廊复用静态导航模板与全站 `.header` 样式，并根据导航实际高度调整可用区域。预览使用原生 dialog 覆盖整个窗口。
 
 - 样式：`css/design-challenge.css`，作品宽 250px，16px 平滑圆角；不支持 `corner-shape` 时保留普通圆角。
 - 交互：`js/pages/design-challenge.js`，负责虚拟渲染、拖拽、缩放和 GSAP 展开收起。
