@@ -165,6 +165,20 @@ test('指针离开后图片才解码完成，不出现滞后的拖尾', async ()
   assert.equal(page.hero.children.length, 0);
 });
 
+test('鼠标横穿轮换字标时，已就绪的拖尾和延迟解码的首图都照常出现', async () => {
+  const page = createPage();
+  page.move(100);
+  const overTitle = { target: { closest: selector => selector === '.title-toggle' } };
+  page.hero.emit('pointermove', { ...overTitle, clientX: 430, clientY: 320 });
+  page.images[0].load();
+  await flush();
+  assert.equal(page.hero.children.length, 1);
+  assert.equal(page.hero.children[0].lastSet.x, 430);
+  page.hero.emit('pointermove', { ...overTitle, clientX: 630, clientY: 320 });
+  assert.equal(page.hero.children.length, 2);
+  assert.equal(page.hero.children[1].lastSet.x, 630);
+});
+
 test('返回缓存页面时清理旧动画，重新解码后无需移出再移入即可出现', async () => {
   const page = createPage();
   page.images[0].load();

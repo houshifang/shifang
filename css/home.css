@@ -15,24 +15,64 @@
   font-family: var(--font-sans);
   font-size: min(15.625vw, 32svh);
   font-weight: 500;
+  -webkit-text-stroke: 0.008em currentColor;
   letter-spacing: normal;
   line-height: 1.2;
   display: flex;
+  flex: none;
   align-items: baseline;
   white-space: nowrap;
   position: relative;
   bottom: 0.0667em;
   z-index: 1;
   pointer-events: none;
-  overflow: hidden;
+}
+
+.title-words {
+  display: grid;
+  justify-items: center;
+  clip-path: inset(0.16em -0.3em);
+}
+
+.title-word,
+.title-run {
+  display: flex;
+  width: max-content;
+  transform-origin: left center;
+}
+
+/* 用最长的词撑开网格，其余词按自然宽度居中。 */
+.title-word {
+  grid-area: 1 / 1;
+}
+
+.title-word + .title-word {
+  visibility: hidden;
+}
+
+.title-toggle {
+  position: absolute;
+  inset: 15% 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.title-toggle:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
 }
 
 .title-letter {
   display: inline-block;
+  transform-origin: left center;
 }
 
 /* 逐字入场会断开字体自身的 FA 字距。 */
-.title .title-letter:nth-child(5) {
+.title-word:first-child > .title-letter:nth-child(5),
+.title-run .title-letter--fa {
   margin-left: -0.055em;
 }
 
@@ -301,7 +341,7 @@
     padding: 1.5rem;
   }
   .main .title {
-    font-size: min(17.75vw, 28svh);
+    font-size: min(17vw, 28svh);
   }
   .projects-section {
     padding: 5rem var(--page-gutter) 1.5rem;

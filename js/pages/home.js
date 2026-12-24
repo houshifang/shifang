@@ -76,7 +76,7 @@ const initHomePage = () => {
     const header = document.querySelector(".header");
     const description = hero.querySelector(".hero-description");
 
-    gsap
+    const intro = gsap
       .timeline({
         defaults: {
           ease: "power4.out",
@@ -110,6 +110,11 @@ const initHomePage = () => {
         },
         "-=0.55"
       );
+
+    const words = hero.querySelector(".title-words");
+    if (words && window.initHeroWords) {
+      intro.eventCallback("onComplete", () => window.initHeroWords(words));
+    }
   };
 
   playIntroAnimation();

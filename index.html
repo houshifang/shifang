@@ -19,14 +19,15 @@
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/home.css?v=word-rotation">
 
   <!-- 动效脚本尽早下载，按依赖顺序延后执行，不阻塞 HTML 解析。 -->
   <script src="./assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
   <script src="./js/shared/site-nav.js?v=shared-scroll" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
-  <script src="./js/pages/home.js?v=beijing-clock" defer></script>
+  <script src="./js/pages/hero-words.js" defer></script>
+  <script src="./js/pages/home.js?v=word-rotation" defer></script>
 
   <!-- 只优先准备前三张拖尾图，其余图片由脚本分批加载。 -->
   <link rel="preload" as="image" href="./assets/trail/trail-01.webp?v=7ace4409b0" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
@@ -56,14 +57,19 @@
 
     <main class="main hero-section">
       <h1 class="title" aria-label="SHIFANG.">
-        <span class="title-letter" aria-hidden="true">S</span>
-        <span class="title-letter" aria-hidden="true">H</span>
-        <span class="title-letter" aria-hidden="true">I</span>
-        <span class="title-letter" aria-hidden="true">F</span>
-        <span class="title-letter" aria-hidden="true">A</span>
-        <span class="title-letter" aria-hidden="true">N</span>
-        <span class="title-letter" aria-hidden="true">G</span>
+        <span class="title-words" data-roles="DESIGNER BUILDER" aria-hidden="true">
+          <span class="title-word">
+            <span class="title-letter">S</span>
+            <span class="title-letter">H</span>
+            <span class="title-letter">I</span>
+            <span class="title-letter">F</span>
+            <span class="title-letter">A</span>
+            <span class="title-letter">N</span>
+            <span class="title-letter">G</span>
+          </span>
+        </span>
         <span class="dot" aria-hidden="true">.</span>
+        <button class="title-toggle" type="button" aria-label="暂停标题轮换" hidden></button>
       </h1>
       <div class="hero-description" lang="en">
         <div class="hero-clock">BEIJING CN <time aria-label="北京时间"></time></div>
