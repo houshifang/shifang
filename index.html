@@ -21,14 +21,14 @@
   <link rel="stylesheet" href="./css/base.css?v=header-1">
   <script src="./js/shared/site-header.js" defer></script>
   <link rel="preload" href="./assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home.css?v=project-covers-2">
+  <link rel="stylesheet" href="./css/home.css?v=radius-4">
 
   <!-- 动效脚本尽早下载，按依赖顺序延后执行，不阻塞 HTML 解析。 -->
   <script src="./assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
   <script src="./js/shared/site-nav.js?v=scroll-2" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
-  <script src="./js/pages/home.js?v=scroll-ring-3" defer></script>
+  <script src="./js/pages/home.js?v=reveal-3" defer></script>
 
   <!-- 只优先准备前三张拖尾图，其余图片由脚本分批加载。 -->
   <link rel="preload" as="image" href="./assets/trail/trail-01.webp?v=7ace4409b0" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
@@ -62,17 +62,21 @@
       </div>
 
       <section class="collection" id="work">
-        <h2><span lang="en">SELECTED WORK</span>作品</h2>
+        <h2><span lang="en">SELECTED WORK</span><span>作品</span></h2>
         <div class="projects">
           <a class="project-card" href="trust-conversion.html">
             <div class="project-cover">
-              <img src="./assets/projects/covers/wegic.jpg" width="2550" height="1694" alt="用户在笔记本电脑上查看 Wegic 建站方案和订单" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/wegic.webp"
+                srcset="./assets/projects/covers/wegic-768.webp 768w, ./assets/projects/covers/wegic.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 66vw" width="1536" height="1024" alt="用户在笔记本电脑上查看 Wegic 建站方案和订单" loading="lazy" decoding="async">
             </div>
             <h3>从工具到服务，提升付费转化</h3>
           </a>
           <a class="project-card" href="ai-design-evolution.html">
             <div class="project-cover">
-              <img src="./assets/projects/covers/aesthetics.webp" width="1536" height="1024" alt="桌上铺开的网页设计样稿" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/aesthetics.webp"
+                srcset="./assets/projects/covers/aesthetics-768.webp 768w, ./assets/projects/covers/aesthetics.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 33vw" width="1536" height="1024" alt="桌上铺开的网页设计样稿" loading="lazy" decoding="async">
             </div>
             <h3>大模型审美提升经验复盘</h3>
           </a>
@@ -80,17 +84,21 @@
       </section>
 
       <section class="collection" id="exploration">
-        <h2><span lang="en">AI EXPLORATION</span>探索</h2>
+        <h2><span lang="en">AI EXPLORATION</span><span>探索</span></h2>
         <div class="projects">
           <a class="project-card" href="https://vibecodingfang.netlify.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <img src="./assets/projects/covers/coding.webp" width="1536" height="1024" alt="机械键盘上的橙色回车键" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/coding.webp"
+                srcset="./assets/projects/covers/coding-768.webp 768w, ./assets/projects/covers/coding.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="机械键盘上的橙色回车键" loading="lazy" decoding="async">
             </div>
             <h3>设计师 AI Coding 工作流经验复盘</h3>
           </a>
           <a class="project-card" href="https://image2hub.netlify.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <img src="./assets/projects/covers/prompts-gallery.jpg" width="1536" height="1024" alt="扇形叠放的闻花人物肖像、黑帽女子插画和渐变花卉音乐会海报" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/prompts-gallery.webp"
+                srcset="./assets/projects/covers/prompts-gallery-768.webp 768w, ./assets/projects/covers/prompts-gallery.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="扇形叠放的闻花人物肖像、黑帽女子插画和渐变花卉音乐会海报" loading="lazy" decoding="async">
             </div>
             <h3>视觉设计提示词经验汇总</h3>
           </a>
@@ -98,29 +106,37 @@
       </section>
 
       <section class="collection" id="playground">
-        <h2><span lang="en">PLAYGROUND</span>实验</h2>
+        <h2><span lang="en">PLAYGROUND</span><span>实验</span></h2>
         <div class="projects">
           <a class="project-card" href="culture-stickers.html">
             <div class="project-cover">
-              <img src="./assets/projects/covers/stickers.webp" width="1536" height="1024" alt="手持荧光黄色团队文化贴纸" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/stickers.webp"
+                srcset="./assets/projects/covers/stickers-768.webp 768w, ./assets/projects/covers/stickers.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="手持荧光黄色团队文化贴纸" loading="lazy" decoding="async">
             </div>
             <h3>团队文化贴纸</h3>
           </a>
           <a class="project-card" href="https://fanguichat.netlify.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <img src="./assets/projects/covers/agent.webp" width="1536" height="1024" alt="省略号、发送键与语音波形组成的实体按键" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/agent.webp"
+                srcset="./assets/projects/covers/agent-768.webp 768w, ./assets/projects/covers/agent.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="省略号、发送键与语音波形组成的实体按键" loading="lazy" decoding="async">
             </div>
             <h3>AI Agent 对话交互组件库</h3>
           </a>
           <a class="project-card" href="https://fangwx.netlify.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <img src="./assets/projects/covers/wechat-paper.jpg" width="1536" height="1024" alt="暖白纸上叠印的绿色和橘红色微信对话气泡" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/wechat-paper.webp"
+                srcset="./assets/projects/covers/wechat-paper-768.webp 768w, ./assets/projects/covers/wechat-paper.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="暖白纸上叠印的绿色和橘红色微信对话气泡" loading="lazy" decoding="async">
             </div>
             <h3>AI 驱动的微信聊天模拟器</h3>
           </a>
           <a class="project-card" href="https://fangg.netlify.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <img src="./assets/projects/covers/windows95.webp" width="1536" height="1024" alt="夕阳下运行 Windows 95 的米色台式电脑" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/windows95.webp"
+                srcset="./assets/projects/covers/windows95-768.webp 768w, ./assets/projects/covers/windows95.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="夕阳下运行 Windows 95 的米色台式电脑" loading="lazy" decoding="async">
             </div>
             <h3>我的 Windows 95 电脑</h3>
           </a>
@@ -128,7 +144,7 @@
       </section>
 
       <section class="collection" id="field-notes">
-        <h2><span lang="en">FIELD NOTES</span>手记</h2>
+        <h2><span lang="en">FIELD NOTES</span><span>手记</span></h2>
         <div class="field-notes-list">
           <a class="note-link" href="notes.html#asking-questions"><span>珍惜提问题的人</span></a>
           <a class="note-link" href="notes.html#interaction-design"><span>交互设计是一个降维过程</span></a>

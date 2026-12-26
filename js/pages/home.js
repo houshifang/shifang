@@ -1,4 +1,46 @@
+const initCollectionReveals = () => {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches || !window.IntersectionObserver) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.remove("is-pending");
+      if (target.matches(".project-card")) target.classList.add("has-entered");
+    }
+  });
+  const targets = document.querySelectorAll(".collection, .project-card");
+  targets.forEach((target) => {
+    target.classList.add("is-pending");
+    observer.observe(target);
+    target.addEventListener("focusin", () => {
+      observer.unobserve(target);
+      target.classList.remove("is-pending", "has-entered");
+    }, { once: true });
+  });
+  motion.addEventListener("change", () => {
+    observer.disconnect();
+    targets.forEach((target) => target.classList.remove("is-pending", "has-entered"));
+  }, { once: true });
+};
+
 const initHomePage = () => {
+  initCollectionReveals();
+  document.querySelectorAll(".project-cover img").forEach((img) => {
+    const cover = img.parentElement;
+    const finish = () => {
+      cover.classList.remove("is-loading");
+      cover.classList.toggle("has-error", !img.naturalWidth);
+      cover.removeAttribute("aria-busy");
+    };
+    img.addEventListener("load", finish);
+    img.addEventListener("error", finish);
+    if (img.complete) return finish();
+    cover.classList.add("is-loading");
+    cover.setAttribute("aria-busy", "true");
+  });
+
   const hero = document.querySelector(".hero-section");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

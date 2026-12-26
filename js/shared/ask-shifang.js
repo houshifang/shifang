@@ -49,7 +49,7 @@
       <div class="sf-scroll">
         <div class="sf-welcome">
           <h2>我们聊点什么？</h2>
-          <p>我是仕方的 AI 分身。你可以问我做过的项目、设计思路，或是我平时怎么用 AI。</p>
+          <p>我是仕方的 AI 分身，你可以问我做过的项目、设计思路，或是我平时怎么用 AI。</p>
           <div class="sf-suggestions"></div>
         </div>
         <div class="sf-log" role="log" aria-label="对话记录" aria-live="polite"></div>

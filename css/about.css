@@ -43,8 +43,8 @@
   --about-text: #a6a6a6;
   --about-muted: #858585;
   --about-heading: #f4f4f4;
-  --about-divider: #242424;
-  --about-section-space: 3rem;
+  --about-divider: #1e1e1e;
+  --about-section-space: 3.5rem;
   --about-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   position: relative;
@@ -158,7 +158,7 @@
 .about-timeline-item + .about-timeline-item {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--about-divider);
+  border-top: 1px solid #161616;
 }
 
 .about-timeline-meta {
@@ -592,7 +592,7 @@ img.about-contact-icon {
   }
 
   .about-main {
-    --about-section-space: 2rem;
+    --about-section-space: 2.5rem;
 
     padding: 0 1.25rem 1.5rem;
   }
@@ -612,5 +612,54 @@ img.about-contact-icon {
 
   .about-qr {
     justify-self: start;
+  }
+}
+
+/* Match the homepage section labels without widening the reading column. */
+.about-section-title span[lang] { display: none; }
+
+@media (min-width: 960px) {
+  .about-main {
+    --profile-columns: minmax(0, 1fr) minmax(0, 2fr);
+    display: grid;
+    grid-template-columns: var(--profile-columns);
+    max-width: 73.5rem;
+    padding-top: 1.5rem;
+    --about-section-space: 4.5rem;
+  }
+  .about-page .notes-intro { margin: 0; }
+  .about-page .notes-title { font-size: clamp(36px, 3.2vw, 48px); }
+  .about-profile-tags { gap: .65rem; }
+  .about-profile-tags .about-tag {
+    padding: 0;
+    font-size: .875rem;
+    background: none;
+    border: 0;
+  }
+  .about-profile-tags .about-tag + .about-tag::before { content: "/"; margin-right: .65rem; color: #666; }
+  .about-bio .about-section-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .about-section, .about-contact {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--profile-columns);
+    padding-top: 3rem;
+  }
+  :is(.about-section, .about-contact) > :not(h2) { grid-column: 2; }
+  .about-section-title {
+    margin: 0;
+    font: 600 .95rem/1.5 var(--font-sans);
+    color: #999;
+  }
+  .about-section-title::before { display: none; }
+  .about-section-title span[lang] {
+    display: block;
+    font: 400 1.375rem/1.35 Oswald, sans-serif;
+    color: var(--about-heading);
   }
 }

@@ -51,7 +51,7 @@
 
 .collection {
   margin-inline: var(--page-gutter);
-  border-top: 1px solid #333;
+  position: relative;
   padding-block: 1.984vw 7.94vw;
   display: grid;
   grid-template-columns: 33.17% 1fr;
@@ -62,7 +62,7 @@
   color: #999;
   font: 600 var(--caption)/1.5 var(--font-sans);
 }
-.collection h2 span {
+.collection h2 span[lang] {
   display: block;
   color: white;
   font: 400 max(20px, 1.323vw)/1.5 Oswald, sans-serif;
@@ -84,8 +84,33 @@
   column-gap: .926vw;
 }
 .project-card { color: inherit; text-decoration: none; }
-.project-cover { aspect-ratio: 3 / 2; background: #d1cab9; }
+.project-cover { position: relative; aspect-ratio: 3 / 2; background: #eeeae2; }
 .project-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-cover:is(.is-loading, .has-error) img { opacity: 0; }
+.project-cover.is-loading::after,
+.project-cover.has-error::after {
+  content: "加载中…";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  color: #625e56;
+  font-size: 13px;
+}
+.project-cover.has-error::after { content: "封面加载失败"; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover.is-loading::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d4cfc5;
+    border-top-color: #625e56;
+    border-radius: 50%;
+    animation: cover-spin .85s linear infinite;
+  }
+  @keyframes cover-spin { to { transform: rotate(1turn); } }
+}
 .project-card h3 {
   margin-top: max(8px, .6614vw);
   font: 500 var(--caption)/1.5 var(--font-sans);
@@ -236,4 +261,63 @@ body:has(.header-logo a:hover, .scroll-link:hover) .cursor-follower {
 .cursor-follower.is-project::after {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Keep the heading in its grid row and below the fixed navigation. */
+@media (min-width: 769px) {
+  .collection:not(#work) h2 {
+    position: sticky;
+    align-self: start;
+    top: max(100px, 7vw);
+  }
+}
+
+.collection::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #333;
+  transform-origin: left;
+}
+.collection h2 span { display: block; }
+.project-cover { overflow: hidden; border-radius: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection::before { transition: transform .6s ease-out; }
+  .collection.is-pending::before { transform: scaleX(0); }
+  .collection h2 span {
+    transition: clip-path .6s ease-out .12s, transform .6s ease-out .12s;
+    clip-path: inset(0);
+  }
+  .collection h2 span + span { transition-delay: .22s; }
+  .collection.is-pending h2 span {
+    clip-path: inset(0 0 100%);
+    transform: translateY(10px);
+  }
+
+  .project-card { --entry-delay: .18s; }
+  /* Keep lazy images measurable until both loading and viewport entry finish. */
+  .project-card.is-pending img { opacity: 0; }
+  .project-card.has-entered .project-cover:not(.is-loading, .has-error) img {
+    animation: cover-reveal .9s cubic-bezier(.22, 1, .36, 1) var(--entry-delay) backwards;
+  }
+  @keyframes cover-reveal {
+    from { clip-path: inset(100% 0 0); transform: scale(1.08); }
+    to { clip-path: inset(0); transform: scale(1); }
+  }
+  .project-cover:not(.is-loading, .has-error) { background: transparent; }
+  .project-card h3 {
+    transition: opacity .45s ease, transform .45s ease;
+    transition-delay: calc(var(--entry-delay) + .28s);
+  }
+  .project-card.is-pending h3 { opacity: 0; transform: translateY(8px); }
+  .is-pending.collection::before, .is-pending.collection h2 span,
+  .project-card.is-pending :is(.project-cover, img, h3),
+  .project-card:focus-visible :is(.project-cover, img, h3) {
+    transition: none;
+  }
+}
+@media (min-width: 561px) {
+  .project-card:nth-child(even) { --entry-delay: .28s; }
 }
