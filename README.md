@@ -4,7 +4,7 @@
 
 ## ✨ 主要内容
 
-- **首页 (`index.html`)** — 个人介绍 + 10 个精选作品，hero 区域有鼠标拖尾动画
+- **首页 (`index.html`)** — 作品、探索、实验三组共 8 个项目，hero 区域有鼠标拖尾动画
 - **从工具到服务 (`trust-conversion.html`)** — AI 建站首次付费体验设计复盘
 - **AI 审美进化 (`ai-design-evolution.html`)** — 生成质量实验与落地复盘
 - **团队文化贴纸 (`culture-stickers.html`)** — 八款贴纸、四组字形与文化海报
@@ -38,7 +38,6 @@
 │   ├── article.css         # 手记与详情页共用排版
 │   ├── about.css           # 关于页
 │   ├── quality.css         # 两篇设计复盘共用布局
-│   ├── style.css           # 独立首页预览的兼容入口
 │   ├── design-challenge.css # 画廊布局与导航适配
 │   ├── trust-conversion.css # 付费体验复盘补充样式
 │   └── resources.css       # 资源列表与筛选样式
@@ -54,25 +53,24 @@
 │   │   └── resources.js    # 资源筛选与平滑滚动
 │   └── shared/            # 跨页面共用交互
 │       ├── click-spark.js
+│       ├── site-header.js  # 正式页面共用导航组件
 │       ├── site-nav.js     # 页头状态、作品锚点与平滑滚动
 │       ├── page-reveal.js  # 通用入场动画
 │       ├── article-reveal.js # 作品页标题和长文入场
 │       ├── site-footer.js
 │       └── trail-images.js # 首页拖尾与全站页脚共用的图片
 ├── tests/
-│   ├── site-layout.test.cjs # 导航同步、资源依赖和滚动偏好
+│   ├── site-layout.test.cjs # 导航组件、资源依赖和滚动偏好
 │   ├── home-trail.test.cjs # 首页动效回归检查
 │   └── design-challenge-geometry.test.cjs # 画廊几何与惯性检查
 ├── tools/
-│   ├── site-header.html    # 正式页面的导航模板
-│   ├── sync-header.cjs     # 修改模板后同步到静态 HTML
 │   └── compress-images.py # 图片压缩工具（PNG/JPG → WebP）
 └── assets/
     ├── site/               # favicon、光标、微信二维码
     ├── trail/              # 首页拖尾动画图
     ├── vendor/             # GSAP、Lenis
     └── projects/
-        ├── *.webp          # 项目封面
+        ├── dakafengm.webp  # 设计打卡分享图
         ├── dakafeng/       # 01~50.webp 打卡作品图
         ├── web-design-quality/
         └── trust-conversion/
@@ -96,16 +94,9 @@ npx serve .
 
 ## 公共导航与页面维护
 
-修改导航文案、链接或标志时，编辑 `tools/site-header.html`，再运行以下命令。同步脚本只替换正式页面里的站点页头。提交时一并保留更新后的 HTML，部署无需执行脚本。
+导航结构和链接统一在 `js/shared/site-header.js` 维护，视觉样式在 `css/base.css` 中维护。修改后无需同步 HTML。
 
-```bash
-node tools/sync-header.cjs
-node --test tests/*.test.cjs
-```
-
-新增页面时，复制结构相近的页面，在 `tools/sync-header.cjs` 的 `sections` 中登记文件名和当前栏目链接，再同步导航。首页的 `{{home}}` 和 `{{work}}` 分别生成 `#top` 和 `#work`，其他页面会加上 `index.html` 前缀。独立预览不参与同步。
-
-点击左上角的「仕方」可回到首页。「作品」跳到精选作品区，原有 Figma 作品集链接在该区标题旁。「探索」打开设计打卡画廊。首页时钟按 `Asia/Shanghai` 时区显示北京时间，与访客所在时区无关。
+新增正式页面时，在 `site-nav.js` 和页面脚本前用 defer 加载 `js/shared/site-header.js`，在正文前加入 `<site-header section="work"></site-header>`。按栏目选择 home、work、resources、explore、notes 或 about，并在 `tests/site-layout.test.cjs` 中登记页面。运行 `node --test tests/*.test.cjs` 验证。
 
 正式页面先加载 `css/tokens.css` 和 `css/base.css`，再按需加载正文排版与页面样式。通用颜色、间距等优先在 `tokens.css` 调整。页面专属动效保留在 `js/pages/`，跨页复用的逻辑放在 `js/shared/`。
 
@@ -121,7 +112,7 @@ node --test tests/home-trail.test.cjs
 
 ## 设计画廊维护
 
-正式入口仍是 `design-challenge.html`，首页作品卡片无需改链接。画廊复用静态导航模板与全站 `.header` 样式，并根据导航实际高度调整可用区域。预览使用原生 dialog 覆盖整个窗口。
+正式入口仍是 `design-challenge.html`，画廊复用公共导航组件与全站 `.header` 样式，并根据导航实际高度调整可用区域。预览使用原生 dialog 覆盖整个窗口。
 
 - 样式：`css/design-challenge.css`，作品宽 250px，16px 平滑圆角；不支持 `corner-shape` 时保留普通圆角。
 - 交互：`js/pages/design-challenge.js`，负责虚拟渲染、拖拽、缩放和 GSAP 展开收起。

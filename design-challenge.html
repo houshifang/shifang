@@ -18,31 +18,18 @@
   <title>设计打卡挑战 — 仕方</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/base.css?v=header-1">
+  <script src="./js/shared/site-header.js" defer></script>
   <link rel="stylesheet" href="./css/design-challenge.css?v=20261110-fullscreen">
   <script src="./assets/vendor/gsap.min.js" defer></script>
+  <script src="./js/shared/site-nav.js?v=header-1" defer></script>
   <script src="./js/pages/design-challenge-geometry.js?v=20261102-gallery" defer></script>
   <script src="./js/pages/design-challenge.js?v=20261102-gallery" defer></script>
   <link rel="stylesheet" href="./css/ask-shifang.css">
   <script src="./js/shared/ask-shifang.js" defer></script>
 </head>
 <body class="design-challenge-page">
-  <header class="header">
-    <div class="header-logo"><a href="index.html">仕方</a></div>
-    <nav class="nav" aria-label="主导航">
-      <a href="index.html#work">作品</a>
-      <a href="resources.html">资源</a>
-      <a href="design-challenge.html" aria-current="page">探索</a>
-      <a href="notes.html">手记</a>
-      <a href="about.html">关于我</a>
-      <a href="about.html#contact">联系</a>
-    </nav>
-    <div class="header-right">
-      <a href="https://x.com/faaaannng" target="_blank" rel="noopener noreferrer" aria-label="X（原 Twitter）" class="header-social">
-        <img src="./assets/site/x-logo.svg" alt="" width="18" height="18">
-      </a>
-    </div>
-  </header>
+  <site-header section="explore"></site-header>
 
   <main id="gallery-viewport" class="gallery-viewport" tabindex="0" aria-label="设计打卡挑战，拖动或滚轮浏览，方向键移动，回车放大作品">
     <div id="gallery-world" class="gallery-world"></div>

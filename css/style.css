@@ -1,4 +1,0 @@
-/* 保留旧入口供独立预览使用。正式页面直接引用需要的样式。 */
-@import "./tokens.css";
-@import "./base.css";
-@import "./home.css";

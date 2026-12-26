@@ -6,11 +6,6 @@
   font-display: swap;
 }
 
-.sticker-page > .container > .header {
-  background-color: rgb(0 0 0 / 84%);
-  backdrop-filter: blur(14px);
-}
-
 .sticker-case {
   --sticker-line: #30302e;
   --sticker-pink: #ffaddb;

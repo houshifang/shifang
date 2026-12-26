@@ -19,18 +19,6 @@ html, body {
   background: #111;
 }
 
-.design-challenge-page .header {
-  padding-block: 1rem;
-  background: #111;
-  border-bottom: 1px solid rgb(255 255 255 / .06);
-}
-
-.design-challenge-page .header-logo a:focus-visible,
-.design-challenge-page .header-social:focus-visible {
-  outline: 2px solid var(--theme-color);
-  outline-offset: 5px;
-}
-
 .gallery-viewport {
   position: fixed;
   inset: var(--gallery-header-height) 0 0;
@@ -120,6 +108,6 @@ html, body {
 
 @media (max-width: 768px) {
   :root { --gallery-header-height: 61px; }
-  .design-challenge-page .header { padding-block: .75rem; }
+
 }
 

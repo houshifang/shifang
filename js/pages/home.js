@@ -1,27 +1,5 @@
-function initBeijingClock(clock) {
-  if (!clock) return;
-  const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Shanghai",
-    timeStyle: "medium",
-    hourCycle: "h23",
-  });
-  let timer;
-  const tick = () => {
-    clearTimeout(timer);
-    if (document.hidden) return;
-    const now = new Date();
-    clock.textContent = formatter.format(now);
-    timer = setTimeout(tick, 1000 - now.getMilliseconds());
-  };
-  document.addEventListener("visibilitychange", tick);
-  window.addEventListener("pagehide", () => clearTimeout(timer));
-  window.addEventListener("pageshow", tick);
-  tick();
-}
-
 const initHomePage = () => {
   const hero = document.querySelector(".hero-section");
-  initBeijingClock(hero?.querySelector(".hero-clock time"));
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!hero || !window.gsap || prefersReducedMotion) return;
@@ -74,9 +52,9 @@ const initHomePage = () => {
     const titleLetters = hero.querySelectorAll(".title-letter");
     const dot = hero.querySelector(".dot");
     const header = document.querySelector(".header");
-    const description = hero.querySelector(".hero-description");
+    const scrollLink = hero.querySelector(".scroll-link");
 
-    const intro = gsap
+    gsap
       .timeline({
         defaults: {
           ease: "power4.out",
@@ -101,7 +79,7 @@ const initHomePage = () => {
         "-=0.35"
       )
       .from(
-        [header, description],
+        [header, scrollLink],
         {
           y: 16,
           autoAlpha: 0,
@@ -110,11 +88,6 @@ const initHomePage = () => {
         },
         "-=0.55"
       );
-
-    const words = hero.querySelector(".title-words");
-    if (words && window.initHeroWords) {
-      intro.eventCallback("onComplete", () => window.initHeroWords(words));
-    }
   };
 
   playIntroAnimation();
@@ -293,6 +266,7 @@ const initHomePage = () => {
     latestPointer = null;
   });
   hero.addEventListener("pointermove", (event) => {
+    if (event.target?.closest?.(".scroll-link")) return;
     const point = getRelativePoint(event);
     if (!point.inside || document.hidden) return;
     latestPointer = { clientX: event.clientX, clientY: event.clientY };

@@ -18,8 +18,9 @@
   <title>随手记 — 仕方</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/article.css">
+  <link rel="stylesheet" href="./css/base.css?v=header-1">
+  <script src="./js/shared/site-header.js" defer></script>
+  <link rel="stylesheet" href="./css/article.css?v=notes-anchor">
   <style>
     .notes-pending .notes-main { visibility: hidden; }
   </style>
@@ -32,7 +33,7 @@
   </script>
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
-  <script src="./js/shared/site-nav.js?v=shared-scroll" defer></script>
+  <script src="./js/shared/site-nav.js?v=scroll-2" defer></script>
   <script src="./js/shared/page-reveal.js" defer></script>
   <script src="./js/pages/notes.js?v=shared-scroll" defer></script>
   <link rel="stylesheet" href="./css/ask-shifang.css">
@@ -40,22 +41,7 @@
 </head>
 <body class="notes-page">
   <div class="container">
-    <header class="header">
-      <div class="header-logo"><a href="index.html">仕方</a></div>
-      <nav class="nav" aria-label="主导航">
-        <a href="index.html#work">作品</a>
-        <a href="resources.html">资源</a>
-        <a href="design-challenge.html">探索</a>
-        <a href="notes.html" aria-current="page">手记</a>
-        <a href="about.html">关于我</a>
-        <a href="about.html#contact">联系</a>
-      </nav>
-      <div class="header-right">
-        <a href="https://x.com/faaaannng" target="_blank" rel="noopener noreferrer" aria-label="X（原 Twitter）" class="header-social">
-          <img src="./assets/site/x-logo.svg" alt="" width="18" height="18">
-        </a>
-      </div>
-    </header>
+    <site-header section="notes"></site-header>
 
     <main class="notes-main">
       <header class="notes-intro">
@@ -70,7 +56,7 @@
       </header>
 
       <section class="notes-list" aria-label="随笔文章列表">
-        <article class="note-article">
+        <article class="note-article" id="asking-questions">
           <h2 class="note-article-title">珍惜提问题的人</h2>
           <div class="note-article-body">
             <p>提出问题，就是解决问题的开始。团队合作、会议沟通中，我觉得应该珍惜那些能在会上提出问题的人。</p>
@@ -80,7 +66,7 @@
           </div>
         </article>
 
-        <article class="note-article">
+        <article class="note-article" id="interaction-design">
           <h2 class="note-article-title">交互设计是一个降维过程</h2>
           <div class="note-article-body">
             <p>交互设计与以往的任何设计都不同，它并不是一个可视化的设计过程。线框图、流程图、用户旅程图、交互原型，这些都触达不了交互设计的核心。</p>
@@ -90,7 +76,7 @@
           </div>
         </article>
 
-        <article class="note-article">
+        <article class="note-article" id="value">
           <h2 class="note-article-title">读书笔记 -《价值》</h2>
           <p class="note-article-meta">作者：张磊 高瓴投资创始人</p>
           <div class="note-article-body">
@@ -195,6 +181,6 @@
 
   <script src="./js/shared/click-spark.js" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
-  <script src="./js/shared/site-footer.js" defer></script>
+  <script src="./js/shared/site-footer.js?v=oswald-1" defer></script>
 </body>
 </html>

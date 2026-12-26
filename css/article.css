@@ -45,6 +45,8 @@
   text-transform: uppercase;
 }
 
+.notes-list > article[id] { scroll-margin-top: max(5rem, 6vw); }
+
 .notes-list {
   max-width: 42rem;
   margin: 0 auto;

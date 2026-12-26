@@ -3,54 +3,55 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { pages, syncHeader } = require('../tools/sync-header.cjs');
+const sections = {
+  'index.html': 'home',
+  'resources.html': 'resources',
+  'notes.html': 'notes',
+  'about.html': 'about',
+  'design-challenge.html': 'explore',
+  'culture-stickers.html': 'work',
+  'trust-conversion.html': 'work',
+  'ai-design-evolution.html': 'work',
+};
+const pages = Object.keys(sections);
 
 const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8');
 
-test('北京时间按整秒更新，页面隐藏时暂停，恢复时校准', () => {
-  const clock = {};
-  const events = {};
-  const timers = new Map();
-  let now = Date.parse('2026-01-01T15:59:59.750Z');
-  const context = {
-    document: {
-      readyState: 'loading',
-      addEventListener(name, fn) { events[name] = fn; },
-    },
-    window: { addEventListener(name, fn) { events[name] = fn; } },
-    Date: class extends Date { constructor() { super(now); } },
-    setTimeout(fn, ms) { timers.set(fn, ms); return fn; },
-    clearTimeout(id) { timers.delete(id); },
-  };
-  vm.runInNewContext(read('js/pages/home.js'), context);
-  context.initBeijingClock(clock);
-  assert.equal(clock.textContent, '23:59:59');
-  assert.deepEqual([...timers.values()], [250]);
-  context.document.hidden = true;
-  events.visibilitychange();
-  assert.equal(timers.size, 0);
-  now += 1250;
-  context.document.hidden = false;
-  events.visibilitychange();
-  events.pageshow();
-  assert.equal(clock.textContent, '00:00:01');
-  assert.deepEqual([...timers.values()], [1000]);
+test('首页动效所需的标题与作品入口存在', () => {
+  const html = read('index.html');
+  assert.match(html, /class="hero-section"/);
+  assert.match(html, /class="title-letter"/);
+  assert.match(html, /class="dot"/);
+  assert.match(html, /class="scroll-link" href="#work"/);
+  assert.match(html, /id="work"/);
 });
 
-test('正式页面的静态导航与模板一致，并标明当前栏目', () => {
+test('正式页面通过公共组件渲染导航并标明当前栏目', () => {
+  let Header;
+  vm.runInNewContext(read('js/shared/site-header.js'), {
+    HTMLElement: class {},
+    customElements: { define(tag, ctor) { assert.equal(tag, 'site-header'); Header = ctor; } },
+  });
   for (const page of pages) {
     const html = read(page);
-    assert.ok(syncHeader(page, html) === html, `${page} 请运行 node tools/sync-header.cjs`);
-    const header = html.match(/<header class="header">.*?<\/header>/s)[0];
+    assert.equal(html.match(/<site-header /g)?.length, 1, page);
+    assert.doesNotMatch(html, /<header class="header">/);
+    assert.ok(html.includes(`<site-header section="${sections[page]}">`), page);
+    assert.ok(html.includes('js/shared/site-header.js'));
+    assert.ok(html.indexOf('js/shared/site-header.js') < html.indexOf('js/shared/site-nav.js'));
+    const component = new Header();
+    component.getAttribute = () => sections[page];
+    component.connectedCallback();
+    const header = component.innerHTML;
     assert.equal(header.match(/aria-current="page"/g)?.length, 1, page);
-    assert.doesNotMatch(header, /{{/);
-    const nav = header.match(/<nav class="nav".*?<\/nav>/s)[0];
-    const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-    assert.deepEqual(links.map(link => link[2]), ['作品', '资源', '探索', '手记', '关于我', '联系']);
-    assert.equal(links[0][1], page === 'index.html' ? '#work' : 'index.html#work');
-    assert.equal(links[2][1], 'design-challenge.html');
-    assert.equal(links[5][1], 'about.html#contact');
-    assert.match(header, /href="https:\/\/x\.com\/faaaannng"/);
+    const links = [...header.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(link => link[2]), ['仕方', '作品', '资源', '探索', '手记', '关于我', '联系我']);
+    assert.equal(links[0][1], page === 'index.html' ? '#top' : 'index.html');
+    assert.equal(links[1][1], page === 'index.html' ? '#work' : 'index.html#work');
+    assert.equal(links[3][1], 'design-challenge.html');
+    assert.equal(links[6][1], 'about.html#contact');
+    const active = ['home', 'work', 'resources', 'explore', 'notes', 'about'].indexOf(sections[page]);
+    assert.match(links[active][0], /aria-current="page"/);
   }
 });
 

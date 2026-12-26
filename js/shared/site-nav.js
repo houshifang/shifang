@@ -3,6 +3,7 @@
   if (!header) return;
 
   const workLink = header.querySelector('.nav a[href="#work"]');
+  const homeLink = header.querySelector('.header-logo a[href="#top"]');
   const work = workLink && document.getElementById('work');
   const contact = document.getElementById('contact');
   const contactLink = header.querySelector('.nav a[href="about.html#contact"]');
@@ -12,6 +13,10 @@
     header.classList.toggle('is-scrolled', window.scrollY > 80);
     if (work) {
       const inWork = work.getBoundingClientRect().top <= header.offsetHeight + 1;
+      if (homeLink) {
+        if (inWork) homeLink.removeAttribute('aria-current');
+        else homeLink.setAttribute('aria-current', 'page');
+      }
       if (inWork) workLink.setAttribute('aria-current', 'location');
       else workLink.removeAttribute('aria-current');
     }
@@ -55,7 +60,7 @@
     }
 
     lenis = new window.Lenis({
-      lerp: 0.075,
+      lerp: 0.1,
       wheelMultiplier: 0.85,
       touchMultiplier: 1,
       smoothWheel: true,

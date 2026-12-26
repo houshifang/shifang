@@ -14,13 +14,13 @@
 
 const MATTER_CDN = "https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js";
 
-const FOOTER_NAME = "SHIFANG.";
 const WORDS = [
-  "Hi", "I'm", FOOTER_NAME, "a", "UX", "AI", "Product", "DESIGNER", "based", "in",
-  "BEIJING", "experience", "products", "0→1", "conversational", "interfaces", "generative", "UI",
-  "image", "generation", "CURSOR", "building", "VIBE", "coding", "workflows", "love",
-  "crafting", "pixels", "exploring", "motion", "ideas", "designing", "writing", "notes",
-  "inspiration", "art", "2026", "stay", "curious", "make", "good", "things",
+  "SH/FANG’", "Beijing", "2027", "Designer", "Product", "UX", "UI", "AI",
+  "Experience", "Interaction", "Motion", "Typography", "Color", "Pixels",
+  "Layout", "Grid", "Prototype", "Interfaces", "Visual", "Systems",
+  "Cursor", "Vibe Coding", "Workflows", "Agents", "Prompts", "Generative",
+  "Playground", "Experiments", "Stickers", "Notes", "Sketches", "Ideas",
+  "Inspiration", "Craft", "Explore", "Stay Curious",
 ];
 const PICTURE_WIDTHS = [162, 110, 104, 176, 115, 104, 154, 101, 113, 106, 120, 101, 94, 106];
 
@@ -108,6 +108,8 @@ class SiteFooter extends HTMLElement {
       [Matter, pictures] = await Promise.all([
         loadMatter(),
         Promise.all(sources.map(loadFooterPicture)),
+        // 在创建碰撞体前确定文字尺寸。字体加载失败时沿用系统字体。
+        document.fonts.load("400 36px Oswald").catch(() => []),
       ]);
     } catch (e) {
       console.warn("[site-footer]", e);
@@ -148,7 +150,7 @@ class SiteFooter extends HTMLElement {
     const fragment = document.createDocumentFragment();
     const pieces = WORDS.map((word) => {
       const span = document.createElement("span");
-      span.className = word === FOOTER_NAME ? "word footer-name" : "word";
+      span.className = "word";
       span.textContent = word;
       return span;
     });
