@@ -62,6 +62,11 @@
   border-top: none;
 }
 
+.notes-list .note-date {
+  margin-bottom: 0.625rem;
+  line-height: 1.5;
+}
+
 .note-article-title {
   margin-bottom: 0.85rem;
   color: var(--color-text);
@@ -71,6 +76,7 @@
   line-height: 1.25;
 }
 
+.note-date,
 .note-article-meta {
   display: block;
   margin-bottom: 2.25rem;
