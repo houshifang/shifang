@@ -19,14 +19,14 @@
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css?v=header-1">
-  <script src="./js/shared/site-header.js" defer></script>
+  <script src="./js/shared/site-header.js?v=clean-1" defer></script>
   <link rel="preload" href="./assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/home.css?v=radius-4">
 
   <!-- 动效脚本尽早下载，按依赖顺序延后执行，不阻塞 HTML 解析。 -->
   <script src="./assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
-  <script src="./js/shared/site-nav.js?v=scroll-2" defer></script>
+  <script src="./js/shared/site-nav.js?v=clean-1" defer></script>
   <script src="./js/shared/trail-images.js" defer></script>
   <script src="./js/pages/home.js?v=reveal-3" defer></script>
 
@@ -35,7 +35,7 @@
   <link rel="preload" as="image" href="./assets/trail/trail-02.webp?v=7fc4281157" media="(prefers-reduced-motion: no-preference)">
   <link rel="preload" as="image" href="./assets/trail/trail-03.webp?v=d3f55e3195" media="(prefers-reduced-motion: no-preference)">
   <link rel="stylesheet" href="./css/ask-shifang.css">
-  <script src="./js/shared/ask-shifang.js" defer></script>
+  <script src="./js/shared/ask-shifang.js?v=clean-1" defer></script>
 </head>
 <body class="home-page" id="top">
   <div class="container">
@@ -64,15 +64,15 @@
       <section class="collection" id="work">
         <h2><span lang="en">SELECTED WORK</span><span>作品</span></h2>
         <div class="projects">
-          <a class="project-card" href="trust-conversion.html">
+          <a class="project-card" href="trust-conversion">
             <div class="project-cover">
-              <img src="./assets/projects/covers/wegic.webp"
-                srcset="./assets/projects/covers/wegic-768.webp 768w, ./assets/projects/covers/wegic.webp 1536w"
-                sizes="auto, (max-width: 560px) 100vw, 66vw" width="1536" height="1024" alt="用户在笔记本电脑上查看 Wegic 建站方案和订单" loading="lazy" decoding="async">
+              <img src="./assets/projects/covers/wegic-2550.webp"
+                srcset="./assets/projects/covers/wegic-768.webp 768w, ./assets/projects/covers/wegic-2550.webp 2550w"
+                sizes="auto, (max-width: 560px) 100vw, 66vw" width="2550" height="1694" alt="用户在笔记本电脑上查看 Wegic 建站方案和订单" loading="lazy" decoding="async">
             </div>
             <h3>从工具到服务，提升付费转化</h3>
           </a>
-          <a class="project-card" href="ai-design-evolution.html">
+          <a class="project-card" href="ai-design-evolution">
             <div class="project-cover">
               <img src="./assets/projects/covers/aesthetics.webp"
                 srcset="./assets/projects/covers/aesthetics-768.webp 768w, ./assets/projects/covers/aesthetics.webp 1536w"
@@ -108,7 +108,7 @@
       <section class="collection" id="playground">
         <h2><span lang="en">PLAYGROUND</span><span>实验</span></h2>
         <div class="projects">
-          <a class="project-card" href="culture-stickers.html">
+          <a class="project-card" href="culture-stickers">
             <div class="project-cover">
               <img src="./assets/projects/covers/stickers.webp"
                 srcset="./assets/projects/covers/stickers-768.webp 768w, ./assets/projects/covers/stickers.webp 1536w"
@@ -146,10 +146,10 @@
       <section class="collection" id="field-notes">
         <h2><span lang="en">FIELD NOTES</span><span>手记</span></h2>
         <div class="field-notes-list">
-          <a class="note-link" href="notes.html#asking-questions"><span>珍惜提问题的人</span></a>
-          <a class="note-link" href="notes.html#interaction-design"><span>交互设计是一个降维过程</span></a>
-          <a class="note-link" href="notes.html#value"><span>读书笔记 -《价值》</span></a>
-          <a class="notes-all" href="notes.html" aria-label="全部手记">
+          <a class="note-link" href="notes#asking-questions"><span>珍惜提问题的人</span></a>
+          <a class="note-link" href="notes#interaction-design"><span>交互设计是一个降维过程</span></a>
+          <a class="note-link" href="notes#value"><span>读书笔记 -《价值》</span></a>
+          <a class="notes-all" href="notes" aria-label="全部手记">
             <span>全部</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m12 5 7 7-7 7"/>

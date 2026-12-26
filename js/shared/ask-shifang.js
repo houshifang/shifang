@@ -3,18 +3,20 @@
   const chatEndpoint = location.hostname === '127.0.0.1'
     ? './api/chat'
     : 'https://shifang-chat.houshifang7.workers.dev/api/chat';
-  const page = location.pathname.split('/').pop() || 'index.html';
+  // The chat API uses filenames for page context, even on extensionless routes.
+  const slug = location.pathname.split('/').pop() || 'index';
+  const page = slug.endsWith('.html') ? slug : slug + '.html';
   const sources = new Map(Object.entries({
-    about: ['关于我', 'about.html'],
-    work: ['工作与项目', 'about.html#about-experience-title'],
-    trust: ['从工具到服务，提升付费转化', 'trust-conversion.html'],
-    design: ['AI 的审美进化方法复盘', 'ai-design-evolution.html'],
-    notes: ['手记', 'notes.html'],
-    stickers: ['团队文化贴纸', 'culture-stickers.html'],
-    gallery: ['设计打卡挑战', 'design-challenge.html'],
-    projects: ['精选作品', 'index.html#work'],
-    resources: ['资源', 'resources.html'],
-    contact: ['联系仕方', 'about.html#contact'],
+    about: ['关于我', 'about'],
+    work: ['工作与项目', 'about#about-experience-title'],
+    trust: ['从工具到服务，提升付费转化', 'trust-conversion'],
+    design: ['AI 的审美进化方法复盘', 'ai-design-evolution'],
+    notes: ['手记', 'notes'],
+    stickers: ['团队文化贴纸', 'culture-stickers'],
+    gallery: ['设计打卡挑战', 'design-challenge'],
+    projects: ['精选作品', './#work'],
+    resources: ['资源', 'resources'],
+    contact: ['联系仕方', 'about#contact'],
   }));
   const localQuestions = {
     'trust-conversion.html': '为什么从付费往前看整个对话流程？',

@@ -78,19 +78,13 @@
 
 ## 🚀 本地运行
 
-不需要构建。任意一个静态服务器即可：
+使用 Python 3 运行支持无后缀链接的静态预览，无需构建或 API Key。
 
 ```bash
-# 方案 1：Python（推荐）
-python3 -m http.server 5500
-
-# 方案 2：Node
-npx serve .
-
-# 方案 3：VS Code 用 Live Server 插件
+python3 tools/preview.py
 ```
 
-打开浏览器访问 `http://localhost:5500` 即可。
+打开 http://127.0.0.1:8765/ 。页面文件保留 `.html`，站内链接使用相对路径，例如 `about`、`notes#value` 和 `./#work`。静态预览不提供 AI 对话服务。
 
 ## 公共导航与页面维护
 

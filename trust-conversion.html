@@ -19,12 +19,12 @@
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css?v=header-1">
-  <script src="./js/shared/site-header.js" defer></script>
+  <script src="./js/shared/site-header.js?v=clean-1" defer></script>
   <link rel="stylesheet" href="./css/article.css">
   <link rel="stylesheet" href="./css/quality.css">
-  <link rel="stylesheet" href="./css/trust-conversion.css">
+  <link rel="stylesheet" href="./css/trust-conversion.css?v=reading-1">
   <link rel="stylesheet" href="./css/ask-shifang.css">
-  <script src="./js/shared/ask-shifang.js" defer></script>
+  <script src="./js/shared/ask-shifang.js?v=clean-1" defer></script>
 </head>
 <body class="notes-page quality-page trust-page">
   <div class="container">
@@ -32,7 +32,7 @@
 
     <main class="quality-main">
       <header class="notes-intro quality-hero">
-        <a class="notes-back" href="index.html#work" aria-label="返回首页作品区">
+        <a class="notes-back" href="./#work" aria-label="返回首页作品区">
           <svg class="notes-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
           <span>Back</span>
         </a>
@@ -52,9 +52,10 @@
                 <li><a href="#research"><span aria-hidden="true">03</span>服务研究</a></li>
                 <li><a href="#strategy"><span aria-hidden="true">04</span>设计策略</a></li>
                 <li><a href="#solution"><span aria-hidden="true">05</span>产品方案</a></li>
-                <li><a href="#validation"><span aria-hidden="true">06</span>上线验证</a></li>
-                <li><a href="#impact"><span aria-hidden="true">07</span>业务结果</a></li>
-                <li><a href="#reflection"><span aria-hidden="true">08</span>项目复盘</a></li>
+                <li><a href="#implementation"><span aria-hidden="true">06</span>工程实现</a></li>
+                <li><a href="#validation"><span aria-hidden="true">07</span>上线验证</a></li>
+                <li><a href="#impact"><span aria-hidden="true">08</span>业务结果</a></li>
+                <li><a href="#reflection"><span aria-hidden="true">09</span>项目复盘</a></li>
               </ol>
             </details>
           </nav>
@@ -65,11 +66,11 @@
           <h2 class="note-article-title">项目概览</h2>
           <dl class="quality-summary" aria-label="项目背景与个人工作">
             <div><dt>产品背景</dt><dd>Wegic 是一款通过自然语言对话生成网站的 AI 产品。</dd></div>
+            <div><dt>目标用户</dt><dd>没有技术背景和建站经验的用户，例如想自己搭建网站的商铺老板。</dd></div>
             <div><dt>业务场景</dt><dd>用户在付费 $2.99 后，AI 才正式开始生成首版网站。</dd></div>
             <div><dt>业务目标</dt><dd>提升首次付费转化率。</dd></div>
-            <div><dt>我的工作</dt><dd>分析业务问题，研究真实建站服务，将洞察转化为 AI 对话产品的交互策略，设计完整方案与 Demo，并协同推进开发上线及效果验证。</dd></div>
+            <div><dt>我的工作</dt><dd>负责业务分析、服务研究、AI 对话交互设计及部分工程开发，参与从方案设计、功能实现到上线验证的完整过程。</dd></div>
           </dl>
-          <blockquote class="trust-quote">网站还没生成，用户为什么愿意先付 $2.99？我们从真人建站服务中寻找答案，将建立信任的过程设计进 AI 对话，让用户在付费之前先看到专业能力和明确的交付价值，从而提升付费转化率。</blockquote>
           <div class="trust-roadmap-section">
             <h3 class="trust-subheading">项目推进过程</h3>
             <ol class="trust-roadmap" aria-label="项目推进过程，共六个阶段">
@@ -87,10 +88,11 @@
           <p class="quality-kicker">02 · The Challenge</p>
           <h2 class="note-article-title">业务问题与设计挑战</h2>
           <div class="note-article-body trust-challenge-intro">
-            <p><strong>业务现象：</strong> $2.99 首次付费转化率不理想，用户付费意愿不足。</p>
-            <p><strong>体验观察：</strong> 用户提出建站需求后，AI 主要通过问答收集信息，缺少专业建议和具体方案展示，随后便引导用户付费。</p>
-            <p><strong>核心矛盾：</strong> 用户还不清楚 AI 能做出什么样的网站，就需要先为结果付费。</p>
-            <p><strong>设计假设：</strong> 如果能在付费前展现 AI 的专业能力，并让用户提前了解网站方案，就有机会增强用户信任，提升付费转化。</p>
+            <p>当时遇到的业务问题是，$2.99 的首次付费转化率不太理想。</p>
+            <p>于是我重新体验了一遍用户从提出建站需求到最终付费的整个流程。</p>
+            <p>我发现，AI 一直在向用户提问、收集信息，却很少给出专业建议，也没有展示具体的建站方案。几轮对话之后，就直接引导用户付费了。</p>
+            <blockquote class="trust-quote">如果我连网站最终会是什么样子都不知道，为什么要先付钱？</blockquote>
+            <p>所以我当时有一个假设，如果能在付费前让用户感受到 Wegic 的专业能力，也让他们对自己的网站有个明确的预期，是不是就能增强用户的信任，从而提升付费转化率？</p>
           </div>
           <div class="trust-challenge-evidence">
           <figure class="trust-flow-figure">
@@ -117,7 +119,7 @@
                 <li class="trust-chat-message trust-chat-message--user" aria-label="用户"><p>这些之后再填吧。</p></li>
                 <li class="trust-chat-message trust-chat-message--ai" aria-label="AI"><p>网站需要使用什么语言？店名是否需要同时展示英文？</p></li>
                 <li class="trust-chat-message trust-chat-message--user" aria-label="用户"><p>你说的字太多了，直接做吧。</p></li>
-                <li class="trust-chat-message trust-chat-message--ai" aria-label="AI"><p>好的，已收到你的建站信息。请支付 <strong>¥2.99</strong>，付款后将开始为你生成网站。</p><span class="trust-chat-payment">支付 ¥2.99，开始生成</span></li>
+                <li class="trust-chat-message trust-chat-message--ai" aria-label="AI"><p>好的，已收到你的建站信息。请支付 <strong>$2.99</strong>，付款后将开始为你生成网站。</p><span class="trust-chat-payment">支付 $2.99，开始生成</span></li>
               </ol>
               </div>
             </div>
@@ -160,43 +162,17 @@
               <figcaption><span class="trust-research-shot-title">介绍服务与交付</span><p>说明定制建站流程、源码交付和报价依据，并安排后续需求对接。</p></figcaption>
             </figure>
           </div>
-          <div class="note-article-body">
-            <h3>我们发现了什么？</h3>
-            <p>分析真实咨询对话后，我们将好服务的特征归纳为四类：可靠、可信、用户为中心和轻松。它们分别对应用户对专业能力、合作可靠性、需求理解和沟通压力的判断。</p>
-          </div>
-          <div class="quality-insight-grid trust-principles trust-principles--detailed">
-            <div class="quality-insight-card trust-trait-card">
-              <div><h3>可靠</h3><p>展现行业和产品专业素养</p><p class="trust-trait-question">用户的判断：懂不懂行？</p></div>
-              <ul><li>指出用户当前的问题，结合行业实践给出判断。</li><li>展示类似行业或规模的相关案例。</li><li>提前预判 SEO、移动端适配、后期维护等潜在问题。</li></ul>
-            </div>
-            <div class="quality-insight-card trust-trait-card">
-              <div><h3>可信</h3><p>诚实靠谱、跟进及时、反馈清晰</p><p class="trust-trait-question">用户的判断：靠不靠谱？</p></div>
-              <ul><li>承诺与实际能力一致，说到的能够做到。</li><li>收到信息后及时确认，主动跟进进展。</li><li>将报价、周期和交付物讲清楚，避免模糊承诺。</li><li>遇到问题也及时说明，让合作过程可预期。</li></ul>
-            </div>
-            <div class="quality-insight-card trust-trait-card">
-              <div><h3>用户为中心</h3><p>为用户着想，理解实际业务目标</p><p class="trust-trait-question">用户的判断：懂不懂我？</p></div>
-              <ul><li>深入询问并复述需求，让用户感到被理解。</li><li>围绕具体业务提供建议，减少模板化回应。</li><li>说明网站对用户生意的帮助，而不只是介绍建站功能。</li><li>帮助用户理解服务价值，判断投入是否值得。</li></ul>
-            </div>
-            <div class="quality-insight-card trust-trait-card">
-              <div><h3>轻松</h3><p>降低沟通、决策与付费压力</p><p class="trust-trait-question">用户的判断：合作有没有压力？</p></div>
-              <ul><li>使用短段落，避免一次发送过长、复杂的信息。</li><li>表达简单友好，减少难以理解的专业术语。</li><li>提供清晰选项，帮助用户回答和推进对话。</li><li>让付款步骤简单易懂，减少操作负担。</li></ul>
-            </div>
-          </div>
-          <p class="trust-caption">这四类是对服务行为的归纳，并不是已经被实验证实的付费驱动因素。</p>
-
-          <div class="note-article-body trust-research-synthesis">
-            <h3>外包团队的顾问沟通特征</h3>
-            <p>把这些特征进一步拆到具体沟通中，我们整理出六类可参考的行为原则。</p>
+          <div class="note-article-body" id="research-findings" style="scroll-margin-top: 96px">
+            <h3>从咨询记录中发现了什么？</h3>
+            <p>回看咨询记录，我发现自己最关心这四件事。</p>
           </div>
           <dl class="trust-research-patterns">
-            <div><dt>低门槛引导</dt><dd>从简单问题开始，先了解用户的业务背景。</dd></div>
-            <div><dt>需求分析</dt><dd>了解建站类型与业务目标，再继续梳理需求。</dd></div>
-            <div><dt>专业背书</dt><dd>通过官网、企业介绍、PDF 或视频，让用户了解团队能力。</dd></div>
-            <div><dt>案例匹配</dt><dd>根据行业与建站类型提供相关案例，帮助用户形成预期。</dd></div>
-            <div><dt>流程透明</dt><dd>说明后续服务流程、时间周期和交付内容。</dd></div>
-            <div><dt>边界清晰</dt><dd>讲清服务范围、报价依据和能力限制，避免过度承诺。</dd></div>
+            <div><dt>懂我的需求吗？</dt><dd>顾问先问我做什么生意，想靠网站解决什么问题。</dd></div>
+            <div><dt>懂行吗？</dt><dd>顾问拿同行的网站举例，解释为什么建议我这样做。</dd></div>
+            <div><dt>靠谱吗？</dt><dd>报价时就说清楚要花多少钱、多久能做好、哪些服务包含在内。</dd></div>
+            <div><dt>沟通累不累？</dt><dd>遇到我说不清的地方，顾问会给出几个选项，让我直接选。</dd></div>
           </dl>
-          <blockquote class="trust-quote trust-research-takeaway"><span>让用户潜意识里觉得：“这个团队专业、靠谱、懂我，值得信任，合作会很轻松且有价值”。</span></blockquote>
+          <blockquote class="trust-quote">我发现，顾问一边了解需求，一边给出建议、展示案例、说清交付。聊得越具体，我就越有把握把网站交给他们做。</blockquote>
         <details class="trust-research-appendix">
           <summary><span class="trust-appendix-toggle"><svg class="trust-appendix-icon" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
@@ -222,32 +198,11 @@
 
         <section id="strategy" class="quality-section note-article">
           <p class="quality-kicker">04 · Design Strategy</p>
-          <h2 class="note-article-title">把「建立信任」转化为产品策略</h2>
+          <h2 class="note-article-title">付费前如何建立用户信任</h2>
           <div class="note-article-body">
-            <p>基于这些服务特征和沟通原则，我们将研究结论转化为具体的产品需求，围绕需求理解、专业建议、网站设计稿选择和明确交付，设计完整的付费前对话流程。</p>
-            <p>通过 Demo 将流程串联起来，再细化 PRD 和交互方案，推进开发与上线验证。</p>
+            <p>如果 AI 也能边聊边展示方案，用户会不会更愿意付费？</p>
+            <p>我把顾问的做法用在建站对话里。先让用户确认 AI 理解了需求，再通过网站结构和设计稿展示具体方案，最后用项目启动单说清楚这 $2.99 能换来什么。</p>
           </div>
-          <div class="trust-table-wrap">
-            <table class="trust-table">
-              <caption class="trust-visually-hidden">研究洞察与产品策略的对应关系</caption>
-              <thead><tr><th scope="col">用户需要建立的信心</th><th scope="col">设计策略</th><th scope="col">对应的产品体验</th></tr></thead>
-              <tbody>
-                <tr><td><span class="trust-strategy-emoji" aria-hidden="true">💬</span>你懂我的需求</td><td>更有效的需求理解</td><td>关键问题询问、需求总结</td></tr>
-                <tr><td><span class="trust-strategy-emoji" aria-hidden="true">🎯</span>你具备专业能力</td><td>提供专业判断</td><td>网站结构、设计建议</td></tr>
-                <tr><td><span class="trust-strategy-emoji" aria-hidden="true">🎨</span>你能做出我想要的东西</td><td>展示可见的价值</td><td>三张网站设计稿、风格选择</td></tr>
-                <tr><td><span class="trust-strategy-emoji" aria-hidden="true">📋</span>你交付的东西是明确的</td><td>明确项目范围</td><td>项目启动单</td></tr>
-                <tr><td><span class="trust-strategy-emoji" aria-hidden="true">🤝</span>和你合作是轻松的</td><td>降低沟通成本</td><td>口语化表达、简化问题、提供选项</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <blockquote class="trust-quote">如何在尽可能短的时间内，让用户建立足以支持首次付费决策的信任？</blockquote>
-          <div class="note-article-body"><p>这里的「最短时间」不是让所有用户越快付款越好，而是在控制沟通成本的同时，让每一次交互都真正增加用户对结果的确定性。</p></div>
-        </section>
-
-        <section id="solution" class="quality-section note-article">
-          <p class="quality-kicker">05 · Solution</p>
-          <h2 class="note-article-title">从被动问答到顾问式建站体验</h2>
-          <div class="note-article-body"><p>从用户感知和设计逻辑来看，七个阶段可以收束成六个关键设计动作。</p></div>
           <div class="trust-service-path-wrap" role="region" aria-label="七阶段服务流程，可横向滚动" tabindex="0">
             <table class="trust-service-path">
               <caption class="trust-visually-hidden">七阶段服务流程，按 01 至 07 顺序推进</caption>
@@ -262,6 +217,12 @@
               </tr></tbody>
             </table>
           </div>
+        </section>
+
+        <section id="solution" class="quality-section note-article">
+          <p class="quality-kicker">05 · Solution</p>
+          <h2 class="note-article-title">顾问式 AI 建站体验设计</h2>
+          <div class="note-article-body"><p>围绕用户从提出需求到首次付费的完整流程，我设计了六个关键交互环节。</p></div>
           <div class="trust-action">
             <h3 class="trust-subheading"><svg class="trust-action-icon" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
@@ -275,15 +236,10 @@
   stroke-linejoin="round"
 >
   <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-</svg><span>设计动作一：理解业务，让用户更容易表达需求</span></h3>
-            <div class="note-article-body">
-              <p>结合用户的业务背景回应并提问，用简短易懂的语言，让不懂建站的用户也能像微信聊天一样轻松交流。</p>
-              <p>根据问题提供可点击的回答选项，也支持自由补充，减少组织答案和输入的负担。</p>
-            </div>
-            <p class="trust-action-problem">解决：不知道怎么回答、输入负担重、需求沟通成本高。</p>
+</svg><span>设计动作一：让用户更容易说清需求</span></h3>
+            <div class="note-article-body"><p>很多店主没建过网站，很难一开始就列出需求。AI 先从店里的生意问起，用户可以点选答案，也可以自己补充。</p></div>
             <figure class="trust-solution-figure">
               <img src="./assets/projects/trust-conversion/solution/intent-based-answer-options.webp" width="1840" height="966" loading="lazy" decoding="async" alt="女装出海建站的真实线上对话：AI 结合业务提出风格问题，并提供欧美轻熟职场风、年轻潮流快时尚、轻奢独立设计款三个回答选项，同时保留输入框">
-              <figcaption>线上效果：结合业务背景提问，并根据问题意图生成可点击的回答选项。</figcaption>
             </figure>
           </div>
           <div class="trust-action">
@@ -302,12 +258,10 @@
   <path d="M20 2v4" />
   <path d="M22 4h-4" />
   <circle cx="4" cy="20" r="2" />
-</svg><span>设计动作二：把业务需求转化为具体的网站结构</span></h3>
-            <div class="note-article-body"><p>根据用户的业务目标，给出页面规划、首页动线和专业建议，让用户看到自己的需求如何转化为具体的网站结构，并确认或调整方案。</p></div>
-            <p class="trust-action-problem">解决：用户不了解网站如何组织，也难以判断 AI 是否理解了自己的需求。</p>
+</svg><span>设计动作二：把业务需求转成网站结构</span></h3>
+            <div class="note-article-body"><p>比如用户想把女装卖到海外，AI 会建议网站需要哪些页面、首页先展示什么。用户看完可以直接确认，也可以提出调整。</p></div>
             <figure class="trust-solution-figure">
               <img src="./assets/projects/trust-conversion/solution/business-based-site-plan.webp" width="1840" height="1020" loading="lazy" decoding="async" alt="真实线上效果：AI 根据女装出海需求给出页面规划和首页内容动线，并提供架构合适、看效果与需要调整部分页面两个选项">
-              <figcaption>线上效果：根据业务需求给出页面规划与首页动线，让用户确认或调整方案。</figcaption>
             </figure>
           </div>
           <div class="trust-action">
@@ -326,23 +280,18 @@
   <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" />
   <circle cx="13" cy="7" r="1" fill="currentColor" />
   <rect x="8" y="2" width="14" height="14" rx="2" />
-</svg><span>设计动作三：付费前生成三张设计稿，让用户先看再选</span></h3>
-            <div class="note-article-body">
-              <p>基于用户前面的聊天信息，AI 在付费前生成三张网站设计稿，提供不同的视觉方向。用户可以对比并选择喜欢的一张，再付费并按选定方向生成网站。</p>
-              <p>先看到效果，再决定是否付费，让原本只能依赖想象的建站结果变得具体。选择设计稿也帮助用户与 AI 对齐视觉偏好，减少对结果的不确定性，建立继续付费的信心。</p>
-            </div>
-            <blockquote class="trust-quote">先看到自己网站的样子，再决定是否付费。</blockquote>
-            <p class="trust-action-problem">解决：付费前看不到效果、风格难以描述、对生成结果缺少把握。</p>
+</svg><span>设计动作三：先看三张设计稿，再选风格</span></h3>
+            <div class="note-article-body"><p>用文字描述喜欢的风格并不容易。AI 根据同一份建站需求生成三张不同风格的设计稿，用户可以直接对比，选出喜欢的方向。</p></div>
             <figure class="trust-solution-figure">
               <img src="./assets/projects/trust-conversion/solution/three-website-design-drafts.webp" width="1840" height="1306" loading="lazy" decoding="async" alt="真实线上效果：AI 根据女装出海建站的聊天上下文生成杂志排版、暗调高阶、都市摩登三张网站设计稿，展示风格说明并提供对应选择项">
-              <figcaption>线上效果：根据对话上下文生成三张网站设计稿，供用户选择视觉方向。设计稿用于确认视觉调性，文案、商品内容与细节可继续调整。</figcaption>
+              <figcaption>设计稿用于确认风格，文案和商品内容还可以调整。</figcaption>
             </figure>
             <div class="trust-design-drafts" aria-label="三张网站风格设计稿对比">
               <figure><img src="./assets/projects/trust-conversion/solution/style-drafts/magazine-editorial.webp" width="1280" height="3008" loading="lazy" decoding="async" alt="女装网站设计稿：浅色背景、大面积留白与杂志式排版"><figcaption>01 · 杂志排版</figcaption></figure>
               <figure><img src="./assets/projects/trust-conversion/solution/style-drafts/dark-elegance.webp" width="1280" height="3008" loading="lazy" decoding="async" alt="女装网站设计稿：深色背景搭配明黄色视觉，突出对比与质感"><figcaption>02 · 暗调高阶</figcaption></figure>
               <figure><img src="./assets/projects/trust-conversion/solution/style-drafts/urban-modern.webp" width="1280" height="3008" loading="lazy" decoding="async" alt="女装网站设计稿：橙红色首屏搭配分区色块，呈现都市时尚风格"><figcaption>03 · 都市摩登</figcaption></figure>
             </div>
-            <p class="trust-related-project">想了解设计稿如何生成，可查看<a href="./ai-design-evolution.html">「AI 的审美进化方法复盘」</a>。</p>
+            <p class="trust-related-project">想了解设计稿如何生成，可查看<a href="./ai-design-evolution">「AI 的审美进化方法复盘」</a>。</p>
           </div>
           <div class="trust-action" id="product-personalization">
             <h3 class="trust-subheading"><svg class="trust-action-icon" aria-hidden="true" focusable="false"
@@ -360,15 +309,30 @@
   <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" />
   <circle cx="13" cy="7" r="1" fill="currentColor" />
   <rect x="8" y="2" width="14" height="14" rx="2" />
-</svg><span>设计动作四：将用户商品融入设计稿，让方案贴合实际需求</span></h3>
-            <div class="note-article-body"><p>用户上传自己的商品图后，AI 会结合对话中的需求，将商品融入网站设计稿。让用户看到自己的商品在网站中的呈现方式，更直观地判断方案是否符合预期。</p></div>
-            <p class="trust-action-problem">解决：设计稿缺少用户的实际商品，难以判断是否适合自己的业务。</p>
+</svg><span>设计动作四：把用户的商品放进设计稿</span></h3>
+            <div class="note-article-body"><p>用户上传商品图后，AI 会把它放进页面，让用户看看自己的商品和这套设计搭不搭。</p></div>
             <figure class="trust-solution-figure">
               <div class="trust-product-comparison" aria-label="用户商品原图与融入商品的网站设计稿，左右并列">
                 <img src="./assets/projects/trust-conversion/solution/user-uploaded-product-photo-framed.webp" width="960" height="1280" loading="lazy" decoding="async" alt="用户上传的商品实拍图：桌面上的一支紫色与浅黄色包装护理产品">
                 <img src="./assets/projects/trust-conversion/solution/product-integrated-website-draft.webp" width="1088" height="2560" loading="lazy" decoding="async" alt="融入用户商品的网站设计稿：同款护理产品出现在首页主视觉与产品介绍区域">
               </div>
               <figcaption>左：用户上传的商品实拍图。右：将商品融入页面后的设计稿。</figcaption>
+            </figure>
+          </div>
+          <div class="trust-action" id="industry-cases">
+            <h3 class="trust-subheading"><svg class="trust-action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="m14 17 3 3 5-6" />
+            </svg><span>设计动作五：在启动单阶段展示同行案例</span></h3>
+            <div class="note-article-body"><p>核对项目启动单时，用户还能看到 Wegic 的 AI 助手 Kimmy 推荐的同行网站，点开案例就能了解它做过哪些类似项目。</p></div>
+            <figure class="trust-solution-figure">
+              <div class="trust-case-gallery" aria-label="行业案例推荐与预览，两张截图左右并列">
+                <img src="./assets/projects/trust-conversion/solution/contextual-industry-case-recommendation.webp" width="3024" height="1576" loading="lazy" decoding="async" alt="宠物零食电商建站对话中，Kimmy 推荐相关网站案例卡片，用户可点击查看作品">
+                <img src="./assets/projects/trust-conversion/solution/industry-case-preview.webp" width="3024" height="1574" loading="lazy" decoding="async" alt="点击案例卡片后弹出的预览窗口，展示宠物零食电商网站的商品与视觉设计">
+              </div>
+              <figcaption>左：结合用户行业推荐相关案例。右：点击卡片预览案例效果。</figcaption>
             </figure>
           </div>
           <div class="trust-action">
@@ -386,38 +350,92 @@
   <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
   <path d="m9 14 2 2 4-4" />
-</svg><span>设计动作五：通过项目启动单承接最终付费决策</span></h3>
-            <div class="note-article-body"><p>将前序沟通成果汇总为一个结构化、个性化的项目方案，让用户明确自己要制作什么、采用什么设计方向、将获得什么。</p></div>
-            <p class="trust-action-problem">解决：突然收费、付费对象模糊、交付预期不清晰。</p>
+</svg><span>设计动作六：核对项目启动单，再决定是否付费</span></h3>
+            <div class="note-article-body"><p>项目启动单汇总了网站目标、页面、选定的风格和服务权益。用户核对后，可以在同一页面支付 $2.99，开始生成网站。</p></div>
             <figure class="trust-solution-figure">
               <img src="./assets/projects/trust-conversion/solution/project-kickoff-order.webp" width="3188" height="1938" loading="lazy" decoding="async" alt="真实线上项目启动单：汇总已确认的网站方案、选定的视觉方向和包含权益，并展示 $2.99 启动费用与确认付款入口">
-              <figcaption>线上效果：将已确认方案、选定视觉方向与包含权益汇总为项目启动单，并在同一界面承接付款。</figcaption>
             </figure>
           </div>
-          <div class="trust-action" id="industry-cases">
-            <h3 class="trust-subheading"><svg class="trust-action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="m14 17 3 3 5-6" />
-            </svg><span>设计动作六：推荐相关行业案例，建立专业信任</span></h3>
-            <div class="note-article-body"><p>根据对话上下文和用户所在行业，推荐 Kimmy 的相关建站案例。让用户通过具体作品了解 Kimmy 的行业经验与设计能力，为建立信任提供依据。</p></div>
-            <p class="trust-action-problem">解决：缺少相关案例参考，难以判断 AI 是否具备行业经验与设计能力。</p>
-            <figure class="trust-solution-figure">
-              <div class="trust-case-gallery" aria-label="行业案例推荐与预览，两张截图左右并列">
-                <img src="./assets/projects/trust-conversion/solution/contextual-industry-case-recommendation.webp" width="3024" height="1576" loading="lazy" decoding="async" alt="宠物零食电商建站对话中，Kimmy 推荐相关网站案例卡片，用户可点击查看作品">
-                <img src="./assets/projects/trust-conversion/solution/industry-case-preview.webp" width="3024" height="1574" loading="lazy" decoding="async" alt="点击案例卡片后弹出的预览窗口，展示宠物零食电商网站的商品与视觉设计">
+        </section>
+
+        <section id="implementation" class="quality-section note-article">
+          <p class="quality-kicker">06 · Agent Design &amp; Engineering</p>
+          <h2 class="note-article-title">Agent 工程实现</h2>
+          <div class="note-article-body">
+            <p>我负责建站对话 Agent 的服务流程和系统提示词，以及生图工具的风格定义和提示词。开发时，我主要考虑哪些事交给 AI 判断，哪些靠程序保证一致性。</p>
+          </div>
+
+          <div class="agent-case">
+            <h3 class="trust-subheading">01　AI Agent 服务流程编写</h3>
+            <div class="note-article-body">
+              <p>我负责建站对话 Agent 的 System Prompt 编写，把从需求沟通到生成项目启动单的服务流程拆成几个阶段，明确每一步要完成什么、哪些决定需要用户确认，以及什么时候可以进入下一步。</p>
+              <p>我还定义了各个工具的调用时机和传参规则。比如，用户明确同意出稿后，Agent 才会把建站需求和风格信息传给生图工具；等用户确认完整方案后，再把已确认的信息按字段传给项目启动单工具。</p>
+            </div>
+            <figure class="agent-plate">
+              <figcaption>对话推进示意 <span>System Prompt</span></figcaption>
+              <ol class="agent-flow">
+                <li>理解需求<small>缺什么，问什么</small></li>
+                <li>提出网站结构<small>根据反馈调整</small></li>
+                <li>确认开始出稿<small>调用生图工具</small></li>
+                <li>选定视觉方向<small>不明确时先追问</small></li>
+                <li>确认建站方案<small>生成项目启动单</small></li>
+              </ol>
+            </figure>
+          </div>
+
+          <div class="agent-case">
+            <h3 class="trust-subheading">02　对话选项的生成与渲染</h3>
+            <div class="note-article-body">
+              <p>我在 Agent 的提示词里定义了选项的生成规则。用户选完就能继续下一步时，AI 会把两到三个候选答案放进约定的标签里，前端解析后渲染成可点击的选项。遇到门店地址这类需要用户自行填写的信息，AI 就不生成选项。</p>
+            </div>
+            <figure class="agent-plate">
+              <figcaption>同一家咖啡店，两种回答方式 <span>交互示意</span></figcaption>
+              <div class="agent-compare">
+                <div><small>选择偏好 · 返回选项标签</small>你喜欢哪种网站风格？
+                  <div class="agent-choices"><span>自然暖调</span><span>简约黑白</span><span>复古街头</span></div>
+                </div>
+                <div><small>填写事实 · 保留自由输入</small>门店的具体地址在哪里？
+                  <div class="agent-input">我的门店地址是<span aria-hidden="true"></span></div>
+                </div>
               </div>
-              <figcaption>左：结合用户行业推荐相关案例。右：点击卡片预览案例效果。</figcaption>
             </figure>
           </div>
-          <div class="note-article-body trust-solution-end">
-            <p>其中，项目启动单相当于整个体验的收束节点。它不只是支付入口，更是一份将对话信息转化为明确服务承诺的结构化交付物。</p>
+
+          <div class="agent-case">
+            <h3 class="trust-subheading">03　设计稿的风格定义与生成</h3>
+            <div class="note-article-body">
+              <p>我把留白、图片占比、图文排版等视觉特征写进不同风格的提示词，并在生图提示词里限定每次只生成一个页面。生图工具会先校验三个风格 ID 是否有效、互不重复，再把同一份建站需求分别与三组风格提示词组合，生成三张设计稿。</p>
+            </div>
+            <figure class="agent-plate">
+              <figcaption>设计稿生成逻辑 <span>三组风格提示词</span></figcaption>
+              <div class="agent-source">同一份建站需求</div>
+              <div class="agent-drafts">
+                <div>杂志排版<img src="./assets/projects/trust-conversion/solution/style-drafts/magazine-editorial.webp" loading="lazy" alt="浅色留白的女装网站首屏"><small>大幅摄影 · 留白</small></div>
+                <div>暗调高阶<img src="./assets/projects/trust-conversion/solution/style-drafts/dark-elegance.webp" loading="lazy" alt="黑黄对比的女装网站首屏"><small>深色背景 · 明黄点缀</small></div>
+                <div>都市摩登<img src="./assets/projects/trust-conversion/solution/style-drafts/urban-modern.webp" loading="lazy" alt="橙红色块的女装网站首屏"><small>鲜明色块 · 分区排版</small></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="agent-case">
+            <h3 class="trust-subheading">04　项目启动单的实现方式</h3>
+            <div class="note-article-body">
+              <p>把启动单封装成工具，我在 Agent 指令里明确何时调用。用户确认方案后，AI 按字段传入已确认的信息，前端用预设组件展示。对话里只提醒用户查看启动单，不再重复方案或提供新选项。</p>
+            </div>
+            <figure class="agent-plate">
+              <figcaption>从对话到启动单 <span>Tool Calling</span></figcaption>
+              <ol class="agent-flow agent-order">
+                <li>用户确认方案<small>以咖啡店网站为例</small></li>
+                <li>AI 整理字段<small>网站目标：到店预约</small></li>
+                <li>前端渲染启动单<small>固定布局，填入项目内容</small></li>
+                <li>用户核对并付款<small>支付 $2.99 后开始建站</small></li>
+              </ol>
+            </figure>
           </div>
         </section>
 
         <section id="validation" class="quality-section note-article">
-          <p class="quality-kicker">06 · Validation</p>
+          <p class="quality-kicker">07 · Validation</p>
           <h2 class="note-article-title">从 Demo 到真实上线</h2>
           <ol class="trust-validation">
             <li>将研究原则转化成可体验的 Demo。</li>
@@ -441,8 +459,34 @@
         </section>
 
         <section id="impact" class="quality-section note-article">
-          <p class="quality-kicker">07 · Impact</p>
+          <p class="quality-kicker">08 · Impact</p>
           <h2 class="note-article-title">业务结果与设计价值</h2>
+          <div class="trust-analysis">
+            <h3 class="trust-subheading">定性分析</h3>
+            <p>Wegic 通过多轮对话明确用户需求，并在付费前展示建站方案，让用户对最终效果建立预期与信心，从而提升付费意愿。</p>
+            <figure class="impact-path" aria-label="从用户注册到生成网站的流程">
+              <span>用户注册</span><i aria-hidden="true">→</i>
+              <span>说明建站需求</span><i aria-hidden="true">→</i>
+              <span>确认网站结构</span><i aria-hidden="true">→</i>
+              <span>挑选设计稿</span><i aria-hidden="true">→</i>
+              <span>核对项目启动单</span><i aria-hidden="true">→</i>
+              <span>付费 $2.99</span><i aria-hidden="true">→</i>
+              <span>生成网站</span>
+              <div class="impact-confidence">
+                <svg viewBox="0 0 500 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M1 1 Q3 13 16 14 L228 27 Q241 28 250 39 Q259 28 272 27 L484 14 Q497 13 499 1"/>
+                </svg>
+                建立预期与信心
+              </div>
+              <div class="impact-intent">
+                <svg viewBox="0 0 20 40" aria-hidden="true">
+                  <path d="M10 34V1 M3 9L10 1L17 9"/>
+                </svg>
+                提升用户付费意愿
+              </div>
+            </figure>
+          </div>
+          <h3 class="trust-subheading">定量分析</h3>
           <div class="quality-stats trust-impact-stats" aria-label="首次付费转化数据">
             <div><strong>4.20%</strong><span>原方案</span></div>
             <div><strong>5.86%</strong><span>新方案</span></div>
@@ -456,25 +500,21 @@
         </section>
 
         <section id="reflection" class="quality-section note-article">
-          <p class="quality-kicker">08 · Reflection</p>
+          <p class="quality-kicker">09 · Reflection</p>
           <h2 class="note-article-title">项目复盘与思考</h2>
           <div class="note-article-body">
-            <p>这次项目让我更加明确：<strong>设计师的价值不只是设计界面和交互，更重要的是能够发现问题、提出策略，并通过设计推动业务结果。</strong></p>
-            <p>面对首次付费转化率不理想的问题，我没有局限于优化支付页面，而是从用户的付费决策过程出发，主动研究真实建站服务中的沟通方式，提炼信任建立的关键因素，再结合 AI 的能力，将这些洞察转化为完整的产品体验，并通过 A/B 测试验证效果。</p>
+            <h3>用户可能在看到付款页之前就开始犹豫了</h3>
+            <p>重新走了一遍流程后，我才意识到，用户回答了很多问题，却还不知道自己会得到什么。以后再遇到转化问题，我会先回到用户做决定的过程，看看他们还缺哪些信息。</p>
             <h3>设计师需要具备 Agent 落地思维</h3>
-            <p>AI 时代，了解模型和工具只是基础。<strong>更重要的是理解业务问题，知道如何利用 AI 与 Agent 的能力重新设计产品体验和工作流程。</strong></p>
-            <p>在这个项目中，我们并不是简单地让 AI 回答得更好，而是让它能够理解需求、提供专业判断、持续展示成果，并引导用户完成付费决策。</p>
-            <div class="trust-reflection-direction">
-              <p>这也让我更加坚定自己的设计方向：</p>
-              <p><strong>懂业务、会用 AI、能落地、见价值。</strong></p>
-            </div>
+            <p>了解模型和工具只是基础。<strong>更重要的是理解业务问题，知道如何用 AI 和 Agent 重新设计产品体验和工作流程。</strong></p>
+            <p>这次我把设计决策写进了 Agent 的指令里。比如，信息不足时先追问，用户同意后再出稿，确认方案后才生成启动单。哪些事交给 AI 判断，哪些要等用户确认，都直接影响体验。</p>
             <p>未来，我希望自己不仅是一名能够做好交互体验的设计师，更是一名能够主动定义问题、结合 AI 能力提出解决方案，并用数据验证商业价值的产品设计师。</p>
           </div>
         </section>
       </article>
       </div>
       <footer class="notes-footer quality-footer">
-        <a class="notes-back" href="index.html#work" aria-label="返回首页作品区"><svg class="notes-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Back to work</span></a>
+        <a class="notes-back" href="./#work" aria-label="返回首页作品区"><svg class="notes-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Back to work</span></a>
       </footer>
     </main>
   </div>
@@ -482,7 +522,7 @@
   <click-spark></click-spark>
   <script src="./assets/vendor/gsap.min.js"></script>
   <script src="./assets/vendor/lenis.min.js"></script>
-  <script src="./js/shared/site-nav.js?v=scroll-2" defer></script>
+  <script src="./js/shared/site-nav.js?v=clean-1" defer></script>
   <script src="./js/shared/page-reveal.js?v=article-reveal" defer></script>
   <script src="./js/shared/article-reveal.js" defer></script>
   <script src="./js/pages/trust-conversion.js" defer></script>

@@ -6,8 +6,8 @@
   const homeLink = header.querySelector('.header-logo a[href="#top"]');
   const work = workLink && document.getElementById('work');
   const contact = document.getElementById('contact');
-  const contactLink = header.querySelector('.nav a[href="about.html#contact"]');
-  const aboutLink = header.querySelector('.nav a[href="about.html"]');
+  const contactLink = header.querySelector('.nav a[href="about#contact"]');
+  const aboutLink = header.querySelector('.nav a[href="about"]');
   let scheduled = false;
   const updateHeader = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 80);

@@ -46,10 +46,12 @@ test('正式页面通过公共组件渲染导航并标明当前栏目', () => {
     assert.equal(header.match(/aria-current="page"/g)?.length, 1, page);
     const links = [...header.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
     assert.deepEqual(links.map(link => link[2]), ['仕方', '作品', '资源', '探索', '手记', '关于我', '联系我']);
-    assert.equal(links[0][1], page === 'index.html' ? '#top' : 'index.html');
-    assert.equal(links[1][1], page === 'index.html' ? '#work' : 'index.html#work');
-    assert.equal(links[3][1], 'design-challenge.html');
-    assert.equal(links[6][1], 'about.html#contact');
+    assert.equal(links[0][1], page === 'index.html' ? '#top' : './');
+    assert.equal(links[1][1], page === 'index.html' ? '#work' : './#work');
+    assert.equal(links[3][1], 'design-challenge');
+    assert.equal(links[6][1], 'about#contact');
+    for (const [, href] of links) assert.doesNotMatch(href, /\.html/);
+    assert.doesNotMatch(html, /href="(?:\.\/)?[\w-]+\.html/);
     const active = ['home', 'work', 'resources', 'explore', 'notes', 'about'].indexOf(sections[page]);
     assert.match(links[active][0], /aria-current="page"/);
   }
