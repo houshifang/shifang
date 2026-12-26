@@ -60,7 +60,7 @@
     }
 
     lenis = new window.Lenis({
-      lerp: 0.1,
+      lerp: document.querySelector('.quality-article, .notes-list') ? 0.15 : 0.1,
       wheelMultiplier: 0.85,
       touchMultiplier: 1,
       smoothWheel: true,
