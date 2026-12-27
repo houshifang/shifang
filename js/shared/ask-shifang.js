@@ -14,7 +14,7 @@
     notes: ['手记', 'notes'],
     stickers: ['团队文化贴纸', 'culture-stickers'],
     gallery: ['设计打卡挑战', 'design-challenge'],
-    projects: ['精选作品', './#work'],
+    projects: ['精选项目', './#work'],
     resources: ['资源', 'resources'],
     contact: ['联系仕方', 'about#contact'],
   }));
@@ -28,7 +28,7 @@
     'about.html': '你从 UX 设计到 AI 产品经历了什么？',
   };
   const questions = [
-    localQuestions[page] || '第一次来，推荐先看哪个作品？',
+    localQuestions[page] || '第一次来，推荐先看哪个项目？',
     page === 'trust-conversion.html' ? '你是怎么验证效果的？' : '你是怎么提升 Wegic 付费转化的？',
     page === 'ai-design-evolution.html' ? '聊聊你的 8 套 Design Skill' : '怎么让 AI 生成的网页少一点模板感？',
   ];

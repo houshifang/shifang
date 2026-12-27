@@ -44,8 +44,10 @@ test('正式页面通过公共组件渲染导航并标明当前栏目', () => {
     component.connectedCallback();
     const header = component.innerHTML;
     assert.equal(header.match(/aria-current="page"/g)?.length, 1, page);
+    assert.ok(header.includes('class="retro-link" href="https://fangg.netlify.app/"'));
+    assert.ok(header.includes('玩玩我的电脑 ↗'));
     const links = [...header.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-    assert.deepEqual(links.map(link => link[2]), ['仕方', '作品', '资源', '探索', '手记', '关于我', '联系我']);
+    assert.deepEqual(links.map(link => link[2]), ['仕方', '项目', '资源', '探索', '手记', '关于我', '联系我']);
     assert.equal(links[0][1], page === 'index.html' ? '#top' : './');
     assert.equal(links[1][1], page === 'index.html' ? '#work' : './#work');
     assert.equal(links[3][1], 'design-challenge');

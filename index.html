@@ -18,10 +18,10 @@
   <title>仕方 — UX & AI Product Designer</title>
   <link rel="icon" type="image/png" href="./assets/site/ico.png">
   <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/base.css?v=header-1">
-  <script src="./js/shared/site-header.js?v=clean-1" defer></script>
+  <link rel="stylesheet" href="./css/base.css?v=retro-1">
+  <script src="./js/shared/site-header.js?v=retro-1" defer></script>
   <link rel="preload" href="./assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home.css?v=radius-4">
+  <link rel="stylesheet" href="./css/home.css?v=portfolio-2">
 
   <!-- 动效脚本尽早下载，按依赖顺序延后执行，不阻塞 HTML 解析。 -->
   <script src="./assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
@@ -53,7 +53,7 @@
           <span class="title-letter" aria-hidden="true">G</span>
           <span class="dot" aria-hidden="true">’</span>
         </h1>
-        <a class="scroll-link" href="#work" aria-label="查看作品">
+        <a class="scroll-link" href="#work" aria-label="查看项目">
           <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="26" cy="26" r="24" pathLength="1" transform="rotate(-90 26 26)"/>
             <path d="M26 13.5V38.5M16 28.5A10 10 0 0 1 26 38.5A10 10 0 0 1 36 28.5"/>
@@ -62,7 +62,22 @@
       </div>
 
       <section class="collection" id="work">
-        <h2><span lang="en">SELECTED WORK</span><span>作品</span></h2>
+        <div class="work-heading">
+          <h2><span lang="en">SELECTED WORK</span><span>项目</span></h2>
+          <a class="portfolio-link" aria-disabled="true">
+            <svg width="10" height="15" viewBox="0 0 20 30" aria-hidden="true">
+              <path fill="#F24E1E" d="M10 0H5a5 5 0 0 0 0 10h5Z"/>
+              <path fill="#FF7262" d="M10 0h5a5 5 0 0 1 0 10h-5Z"/>
+              <path fill="#A259FF" d="M10 10H5a5 5 0 0 0 0 10h5Z"/>
+              <circle fill="#1ABCFE" cx="15" cy="15" r="5"/>
+              <path fill="#0ACF83" d="M10 20H5a5 5 0 1 0 5 5Z"/>
+            </svg>
+            完整作品集
+            <svg class="portfolio-arrow" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </a>
+        </div>
         <div class="projects">
           <a class="project-card" href="trust-conversion">
             <div class="project-cover">
@@ -106,8 +121,16 @@
       </section>
 
       <section class="collection" id="playground">
-        <h2><span lang="en">PLAYGROUND</span><span>实验</span></h2>
+        <h2><span lang="en">PLAYGROUND</span><span>创作</span></h2>
         <div class="projects">
+          <a class="project-card" href="https://fangg.netlify.app/" target="_blank" rel="noopener noreferrer">
+            <div class="project-cover">
+              <img src="./assets/projects/covers/windows95.webp"
+                srcset="./assets/projects/covers/windows95-768.webp 768w, ./assets/projects/covers/windows95.webp 1536w"
+                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="深色网格上的米色复古电脑，屏幕显示蓝天与绿丘，旁边摆着咖啡杯和郁金香" loading="lazy" decoding="async">
+            </div>
+            <h3>我的 Windows 95 电脑</h3>
+          </a>
           <a class="project-card" href="culture-stickers">
             <div class="project-cover">
               <img src="./assets/projects/covers/stickers.webp"
@@ -131,14 +154,6 @@
                 sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="暖白纸上叠印的绿色和橘红色微信对话气泡" loading="lazy" decoding="async">
             </div>
             <h3>AI 驱动的微信聊天模拟器</h3>
-          </a>
-          <a class="project-card" href="https://fangg.netlify.app/" target="_blank" rel="noopener noreferrer">
-            <div class="project-cover">
-              <img src="./assets/projects/covers/windows95.webp"
-                srcset="./assets/projects/covers/windows95-768.webp 768w, ./assets/projects/covers/windows95.webp 1536w"
-                sizes="auto, (max-width: 560px) 100vw, 49vw" width="1536" height="1024" alt="夕阳下运行 Windows 95 的米色台式电脑" loading="lazy" decoding="async">
-            </div>
-            <h3>我的 Windows 95 电脑</h3>
           </a>
         </div>
       </section>

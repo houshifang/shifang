@@ -57,7 +57,7 @@
   grid-template-columns: 33.17% 1fr;
   scroll-margin-top: max(68px, 5.29vw);
 }
-.collection:last-child { padding-bottom: 15.34vw; }
+.collection:last-child { padding-bottom: clamp(32px, 4vw, 64px); }
 .collection h2 {
   color: #999;
   font: 600 var(--caption)/1.5 var(--font-sans);
@@ -77,6 +77,30 @@
   display: block;
   padding-top: 1.323vw;
   padding-bottom: 8.4vw;
+}
+.work-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.portfolio-link {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #bbb;
+  font-size: clamp(14px, .95vw, 16px);
+  font-weight: 500;
+  text-decoration: none;
+}
+.portfolio-link:is(:hover, :focus-visible) { color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-link { transition: color .2s ease; }
+  .portfolio-arrow { transition: transform .25s ease-out; }
+  .portfolio-link:is(:hover, :focus-visible) .portfolio-arrow { transform: translate(2px, -2px); }
 }
 #work .projects {
   margin-top: 2.183vw;

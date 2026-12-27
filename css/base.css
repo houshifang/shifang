@@ -152,11 +152,64 @@ site-header .header {
 
 site-header .header:not(.is-scrolled) { padding-block: 1.389vw; }
 site-header .nav { gap: 2.1164vw; }
-site-header .nav a:last-child {
+site-header .nav-actions {
+  display: flex;
+  align-items: center;
+  --action-gap: 10px;
+  gap: calc(2 * var(--action-gap));
   position: absolute;
   right: var(--page-gutter);
   align-self: center;
 }
+
+.nav .retro-link { justify-content: center; width: 36px; }
+.nav .retro-link::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--action-gap));
+  width: 1px;
+  height: 12px;
+  background: rgb(255 255 255 / 18%);
+}
+.nav .retro-link::after { display: none; }
+.retro-link span {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.retro-link:is(:hover, :focus-visible) span {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .retro-link svg { transition: color 220ms ease-out; }
+  .retro-link :is(.retro-sky, .retro-hills, .retro-light) {
+    transition: fill 240ms ease-out;
+  }
+  .retro-link span {
+    transform: translateY(4px);
+    transition: opacity 130ms ease-out, transform 150ms ease-out, visibility 0s 150ms;
+  }
+  .retro-link:is(:hover, :focus-visible) span {
+    transform: translateY(0);
+    transition: opacity 200ms ease-out 100ms,
+                transform 280ms cubic-bezier(.22, 1, .36, 1) 100ms,
+                visibility 0s;
+  }
+}
+.retro-link:is(:hover, :focus-visible) svg { color: #ffedd2; }
+.retro-link:is(:hover, :focus-visible) .retro-sky { fill: #69bdff; }
+.retro-link:is(:hover, :focus-visible) .retro-hills { fill: #b1e76b; }
+.retro-link:is(:hover, :focus-visible) .retro-light { fill: #ff632d; }
 
 site-header .header-logo a {
   display: block;
@@ -205,6 +258,15 @@ site-header .header-logo a:is(:hover, :focus-visible)::after {
   site-header .header.is-scrolled { padding-block: 12px; }
   site-header .header-logo a { width: 10vw; }
   site-header .nav { gap: 2vw; }
+  site-header .nav-actions { --action-gap: 5px; }
+}
+@media (max-width: 600px) {
+  site-header .header { display: flex; --page-gutter: 3vw; }
+  site-header .header-logo { flex: none; }
+  site-header .nav { flex: none; gap: 1.6vw; }
+  site-header .nav-actions { position: static; --action-gap: 1vw; }
+  .nav .retro-link { width: clamp(26px, 8vw, 36px); }
+  .retro-link svg { width: 20px; }
 }
 
 .resources-intro h1,
